@@ -172,20 +172,20 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
               aria-current={active ? 'step' : undefined}
               className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer space-y-1.5 ${
                 active
-                  ? 'bg-[#14223B] border-[#38BDF8]/80 text-[#F1F5F9]'
-                  : 'bg-[#0F1A2E] border-[#1E314A] text-[#94A3B8] hover:border-[#2C4668] hover:text-[#F1F5F9]'
+                  ? 'bg-[#171E2B] border-[#38BDF8]/60 text-[#F4F6FA]'
+                  : 'bg-[#11161F] border-white/[0.08] text-[#94A3B8] hover:border-white/[0.16] hover:text-[#F4F6FA]'
               }`}
             >
               <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="font-mono-num font-bold text-[#F59E0B]">
+                <span className={`font-mono-num font-bold ${active ? 'text-[#38BDF8]' : 'text-[#94A3B8]'}`}>
                   {idx + 1}. {cid} · Dif. {cDef.difficulty}/5
                 </span>
-                {solved && <CheckCircle2 className="w-3.5 h-3.5 text-[#2DD4BF]" aria-label="Caso aprobado" />}
+                {solved && <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" aria-label="Caso aprobado" />}
               </div>
-              <div className="text-xs font-semibold text-[#F1F5F9] leading-snug">
+              <div className="text-xs font-semibold text-[#F4F6FA] leading-snug">
                 {cDef.shortName}
               </div>
-              <div className="text-[11px] text-[#94A3B8]">
+              <div className="text-[11px] text-[#64748B]">
                 {cDef.source.exampleId} ({cDef.source.printedPages}) · {CASE_DURATION[cid]}
               </div>
             </button>
@@ -196,16 +196,16 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
       {/* Barra de modos pedagógicos + botón de teoría lateral */}
       <section className="ft-panel p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="text-xs text-[#2DD4BF]">
+          <div className="text-xs text-[#38BDF8] font-mono-num">
             {def.source.author}, <em>{def.source.title}</em> ({def.source.edition} ed.), Cap. {def.source.chapter}, {def.source.exampleId} · {def.source.printedPages} / {def.source.pdfPages} · {CASE_DURATION[activeCaseId]}
           </div>
-          <h2 className="font-display text-lg sm:text-xl font-bold text-[#F1F5F9]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#F4F6FA]">
             {activeCaseId}: {def.title}
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" aria-label="Modo de estudio del taller" className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#091120] border border-[#1E314A] rounded-lg">
+          <div role="tablist" aria-label="Modo de estudio del taller" className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0D1118] border border-white/[0.08] rounded-lg">
             {(
               [
                 { id: 'desde-cero', label: 'Desde cero' },
@@ -221,8 +221,8 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
                 onClick={() => onChangeMode(m.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                   mode === m.id
-                    ? 'bg-[#38BDF8] text-[#070D18]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-[#38BDF8] text-[#0A0D12]'
+                    : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                 }`}
               >
                 {m.label}
@@ -233,9 +233,9 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
           <button
             type="button"
             onClick={() => onOpenLabForCase(activeCaseId)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#2DD4BF]/60 bg-[#091120] text-[#2DD4BF] hover:bg-[#2DD4BF] hover:text-[#070D18] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.12] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 hover:text-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Play className="w-3.5 h-3.5" aria-hidden="true" />
+            <Play className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
             Explorar simulador
           </button>
 
@@ -243,7 +243,11 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
             type="button"
             onClick={() => setTheoryDrawerOpen((o) => !o)}
             aria-expanded={theoryDrawerOpen}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+              theoryDrawerOpen
+                ? 'bg-[#171E2B] border-[#38BDF8]/60 text-[#38BDF8]'
+                : 'border-white/[0.12] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60'
+            }`}
           >
             <BookOpen className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
             {theoryDrawerOpen ? 'Cerrar teoría lateral' : 'Teoría al costado'}
@@ -257,10 +261,10 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
           {/* Enunciado y supuestos */}
           <section className="ft-panel p-5 sm:p-6 space-y-4">
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-[#F59E0B]">
-                Enunciado de elaboración propia (con datos base del libro)
+              <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+                Enunciado de elaboración propia (datos base del libro)
               </div>
-              <p className="text-sm text-[#F1F5F9] leading-relaxed">{def.premise}</p>
+              <p className="text-sm text-[#F4F6FA] leading-relaxed">{def.premise}</p>
             </div>
 
             {mode === 'desde-cero' && (
@@ -269,7 +273,7 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
               </PedagogicBlock>
             )}
 
-            <div className="space-y-1.5">
+            <div className="space-y-2 pt-2 border-t border-white/[0.08]">
               <div className="text-xs font-semibold text-[#94A3B8]">Hipótesis declaradas del modelo</div>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-[#CBD5E1]">
                 {def.assumptions.map((a, idx) => (
@@ -283,12 +287,12 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
             {/* Desafío rápido de un solo cambio */}
             <div className="ft-well p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs text-[#CBD5E1] max-w-2xl">
-                <strong className="text-[#2DD4BF]">Práctica de variación controlada:</strong> {challenge.prompt}
+                <strong className="text-[#38BDF8]">Práctica de variación controlada:</strong> {challenge.prompt}
               </div>
               <button
                 type="button"
                 onClick={() => onChangeParam(challenge.field, challenge.value)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#14223B] border border-[#2DD4BF]/55 text-[#2DD4BF] hover:bg-[#2DD4BF] hover:text-[#070D18] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#171E2B] border border-[#38BDF8]/45 text-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#0A0D12] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 {challenge.label}
@@ -327,17 +331,17 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
                 extraControls={
                   activeCaseId === 'TC-C05' ? (
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#F1F5F9]">Arreglo de flujo:</span>
+                      <span className="font-semibold text-[#F4F6FA]">Arreglo de flujo:</span>
                       <div className="flex gap-1">
                         {(['counterflow', 'parallel'] as HeatExchangerFlowMode[]).map((fm) => (
                           <button
                             key={fm}
                             type="button"
                             onClick={() => onChangeFlowMode(fm)}
-                            className={`px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer transition-colors ${
                               flowMode === fm
-                                ? 'bg-[#38BDF8] text-[#070D18] border-[#38BDF8]'
-                                : 'bg-[#0F1A2E] text-[#94A3B8] border-[#1E314A]'
+                                ? 'bg-[#38BDF8] text-[#0A0D12] border-[#38BDF8] font-semibold'
+                                : 'bg-[#11161F] text-[#94A3B8] border-white/[0.1] hover:text-[#F4F6FA]'
                             }`}
                           >
                             {fm === 'counterflow' ? 'Contraflujo (libro)' : 'Paralelo'}
@@ -358,7 +362,7 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
               className="ft-panel p-5 sm:p-6 space-y-4"
             >
               <div>
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+                <h3 className="font-display text-base font-bold text-[#F4F6FA]">
                   Comprobar tus propios cálculos antes de mirar la pizarra
                 </h3>
                 <p className="text-xs text-[#94A3B8] mt-0.5">
@@ -372,10 +376,10 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
                   return (
                     <div key={q.id} className="ft-well p-4 space-y-2.5">
                       <div className="flex items-start justify-between gap-2 text-xs">
-                        <label htmlFor={`wq-${q.id}`} className="font-semibold text-[#F1F5F9] leading-snug">
+                        <label htmlFor={`wq-${q.id}`} className="font-semibold text-[#F4F6FA] leading-snug">
                           {idx + 1}. {q.prompt}
                         </label>
-                        <span className="font-mono-num text-[#2DD4BF] shrink-0">{q.targetUnit}</span>
+                        <span className="font-mono-num text-[#38BDF8] shrink-0">{q.targetUnit}</span>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -388,7 +392,7 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
                           onChange={(e) =>
                             setStudentAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
                           }
-                          className="flex-1 px-3 py-1.5 text-xs font-mono-num bg-[#0F1A2E] border border-[#1E314A] rounded-lg text-[#F1F5F9] focus:border-[#38BDF8]"
+                          className="flex-1 px-3 py-1.5 text-xs font-mono-num bg-[#11161F] border border-white/[0.1] rounded-lg text-[#F4F6FA] focus:border-[#38BDF8]"
                         />
                         <button
                           type="button"
@@ -402,7 +406,7 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
                               q.explanation
                             )
                           }
-                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#070D18] hover:bg-[#67D2FB] transition-colors cursor-pointer whitespace-nowrap"
+                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#0A0D12] hover:bg-[#7DD3FC] transition-colors cursor-pointer whitespace-nowrap"
                         >
                           Comprobar este paso
                         </button>
@@ -412,7 +416,7 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
                         <div
                           role="status"
                           className={`text-xs leading-relaxed ${
-                            res.correct ? 'text-[#2DD4BF]' : 'text-[#F59E0B]'
+                            res.correct ? 'text-[#34D399]' : 'text-[#FBBF24]'
                           }`}
                         >
                           {res.message}
@@ -456,17 +460,17 @@ export const ExamWorkshop: React.FC<ExamWorkshopProps> = ({
         {theoryDrawerOpen && (
           <aside
             aria-label="Teoría contextual al costado"
-            className="xl:col-span-4 ft-panel border-[#38BDF8]/45 p-4 space-y-3 xl:sticky xl:top-20 max-h-[82vh] overflow-y-auto"
+            className="xl:col-span-4 ft-panel border-[#38BDF8]/40 p-4 space-y-3 xl:sticky xl:top-20 max-h-[82vh] overflow-y-auto"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-[#1E314A] pb-2.5">
-              <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+              <h3 className="font-display text-sm font-bold text-[#F4F6FA]">
                 Teoría de apoyo contextual
               </h3>
               <button
                 type="button"
                 aria-label="Cerrar panel de teoría"
                 onClick={() => setTheoryDrawerOpen(false)}
-                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#14223B] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F4F6FA] hover:bg-white/[0.05] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

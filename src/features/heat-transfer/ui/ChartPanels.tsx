@@ -14,7 +14,7 @@ export const ChartPanels: React.FC<ChartPanelsProps> = ({ charts }) => {
   return (
     <section aria-label="Gráficos científicos sincronizados" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+        <h3 className="font-display text-base font-bold text-[#F4F6FA]">
           Gráficas analíticas sincronizadas con el motor
         </h3>
         <span className="text-xs text-[#94A3B8]">

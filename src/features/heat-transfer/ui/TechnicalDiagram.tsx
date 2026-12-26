@@ -18,15 +18,15 @@ function tempToColor(tempC: number, minC: number, maxC: number): string {
   const t = Math.max(0, Math.min(1, (tempC - minC) / span));
   if (t < 0.5) {
     const k = t * 2;
-    const r = Math.round(56 + (245 - 56) * k);
-    const g = Math.round(189 + (158 - 189) * k);
-    const b = Math.round(248 + (11 - 248) * k);
+    const r = Math.round(56 + (251 - 56) * k);
+    const g = Math.round(189 + (191 - 189) * k);
+    const b = Math.round(248 + (36 - 248) * k);
     return `rgb(${r}, ${g}, ${b})`;
   }
   const k = (t - 0.5) * 2;
-  const r = Math.round(245 + (248 - 245) * k);
-  const g = Math.round(158 + (113 - 158) * k);
-  const b = Math.round(11 + (113 - 11) * k);
+  const r = Math.round(251 + (248 - 251) * k);
+  const g = Math.round(191 + (113 - 191) * k);
+  const b = Math.round(36 + (113 - 36) * k);
   return `rgb(${r}, ${g}, ${b})`;
 }
 
@@ -43,7 +43,7 @@ export const TechnicalDiagram: React.FC<TechnicalDiagramProps> = ({
 
   if (evaluation.blockingIssue && caseId !== 'TC-C04') {
     return (
-      <div className="ft-panel border-[#F87171]/60 p-6 text-center space-y-2">
+      <div className="ft-panel border-[#F87171]/45 p-6 text-center space-y-2">
         <div className="text-sm font-semibold text-[#F87171]">
           Esquema detenido por parámetro fuera de dominio
         </div>
@@ -59,7 +59,7 @@ export const TechnicalDiagram: React.FC<TechnicalDiagramProps> = ({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+          <h3 className="font-display text-sm font-bold text-[#F4F6FA]">
             Esquema físico cutaway — {caseId}
           </h3>
           <p className="text-[11px] text-[#94A3B8]">
@@ -71,9 +71,9 @@ export const TechnicalDiagram: React.FC<TechnicalDiagramProps> = ({
         <div className="flex items-center gap-2 text-[11px] text-[#94A3B8]">
           <span>Frío</span>
           <span
-            className="w-20 h-2.5 rounded-sm border border-[#1E314A]"
+            className="w-20 h-2.5 rounded-sm border border-white/[0.12]"
             style={{
-              background: 'linear-gradient(90deg, #38BDF8 0%, #F59E0B 50%, #F87171 100%)',
+              background: 'linear-gradient(90deg, #38BDF8 0%, #FBBF24 50%, #F87171 100%)',
             }}
             aria-hidden="true"
           />
@@ -123,7 +123,7 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       viewBox="0 0 640 290"
       role="img"
       aria-label={`Corte transversal del techo de espesor ${formatHT(L, 2)} m, cara interior ${formatHT(Tsi, 1)} °C, cara exterior ${formatHT(Tse, 1)} °C, flujo ${formatHT(Qdot, 1)} W`}
-      className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+      className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
     >
       <defs>
         <linearGradient id="c01-grad" x1="0" y1="1" x2="0" y2="0">
@@ -131,7 +131,7 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
           <stop offset="100%" stopColor={cTop} stopOpacity="0.82" />
         </linearGradient>
         <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24" />
         </marker>
       </defs>
 
@@ -145,7 +145,7 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         width="350"
         height={slabH}
         fill="url(#c01-grad)"
-        stroke="#F1F5F9"
+        stroke="#F4F6FA"
         strokeWidth="1.5"
         rx="4"
       />
@@ -158,7 +158,7 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
             y1={upward ? slabY + slabH + 26 : slabY - 26}
             x2={xPos}
             y2={upward ? slabY - 24 : slabY + slabH + 24}
-            stroke="#F59E0B"
+            stroke="#FBBF24"
             strokeWidth="2.4"
             className="ft-flow-dash"
             markerEnd="url(#arrow-amber)"
@@ -172,15 +172,15 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         width="304"
         height="24"
         rx="4"
-        fill="#070D18"
+        fill="#0A0D12"
         fillOpacity="0.88"
-        stroke="#1E314A"
+        stroke="rgba(226,232,240,0.12)"
       />
-      <text x="270" y={slabY + slabH / 2 + 3} textAnchor="middle" fill="#F1F5F9" fontSize="11.5" fontWeight="600">
+      <text x="270" y={slabY + slabH / 2 + 3} textAnchor="middle" fill="#F4F6FA" fontSize="11.5" fontWeight="600">
         Hormigón · k = {formatHT(k, 2)} W/(m·K) · A = {formatHT(area, 1)} m²
       </text>
 
-      <text x="270" y="266" textAnchor="middle" fill="#F1F5F9" fontSize="12" fontWeight="600">
+      <text x="270" y="266" textAnchor="middle" fill="#F4F6FA" fontSize="12" fontWeight="600">
         Cara superficial interior: T_si = {formatHT(Tsi, 1)} °C
       </text>
 
@@ -191,20 +191,20 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         L={formatHT(L, 2)}m
       </text>
 
-      <rect x="468" y="45" width="154" height="198" rx="8" fill="#0F1A2E" stroke="#1E314A" />
-      <text x="480" y="68" fill="#2DD4BF" fontSize="11" fontWeight="700">
+      <rect x="468" y="45" width="154" height="198" rx="8" fill="#11161F" stroke="rgba(226,232,240,0.1)" />
+      <text x="480" y="68" fill="#38BDF8" fontSize="11" fontWeight="700">
         FLUJO FOURIER 1D
       </text>
       <text x="480" y="92" fill="#94A3B8" fontSize="11">
         Potencia Q̇:
       </text>
-      <text x="480" y="110" fill="#F59E0B" fontSize="15" fontWeight="700" className="font-mono-num">
+      <text x="480" y="110" fill="#FBBF24" fontSize="15" fontWeight="700" className="font-mono-num">
         {formatHT(Qdot, 1)} W
       </text>
       <text x="480" y="136" fill="#94A3B8" fontSize="11">
         Flujo superficial q″:
       </text>
-      <text x="480" y="154" fill="#F1F5F9" fontSize="13" fontWeight="600" className="font-mono-num">
+      <text x="480" y="154" fill="#F4F6FA" fontSize="13" fontWeight="600" className="font-mono-num">
         {formatHT(qFlux, 2)} W/m²
       </text>
       <text x="480" y="180" fill="#94A3B8" fontSize="11">
@@ -213,7 +213,7 @@ const DiagramC01: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       <text x="480" y="206" fill="#94A3B8" fontSize="11">
         Costo equivalente:
       </text>
-      <text x="480" y="224" fill="#2DD4BF" fontSize="13" fontWeight="700" className="font-mono-num">
+      <text x="480" y="224" fill="#34D399" fontSize="13" fontWeight="700" className="font-mono-num">
         {formatHT(costUsd, 3)} USD
       </text>
     </svg>
@@ -244,9 +244,9 @@ const DiagramC02: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       viewBox="0 0 640 290"
       role="img"
       aria-label={`Superficie a ${formatHT(Ts, 1)} °C (${formatHT(TsK, 2)} K) intercambiando ${formatHT(Qconv, 1)} W por convección y ${formatHT(Qrad, 1)} W por radiación`}
-      className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+      className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
     >
-      <rect x="20" y="20" width="430" height="250" rx="8" fill="none" stroke="#2C4668" strokeWidth="2" strokeDasharray="6 4" />
+      <rect x="20" y="20" width="430" height="250" rx="8" fill="none" stroke="rgba(226,232,240,0.16)" strokeWidth="2" strokeDasharray="6 4" />
       <text x="36" y="42" fill="#94A3B8" fontSize="11" fontWeight="600">
         Paredes del recinto: T_alr = {formatHT(Tsur, 1)} °C ({formatHT(TsurK, 2)} K)
       </text>
@@ -254,14 +254,14 @@ const DiagramC02: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         Aire circundante: T_aire = {formatHT(Tair, 1)} °C · h = {formatHT(h, 1)} W/(m²·K)
       </text>
 
-      <rect x="70" y="102" width="135" height="125" rx="10" fill={surfColor} stroke="#F1F5F9" strokeWidth="1.5" />
-      <text x="137" y="150" textAnchor="middle" fill="#070D18" fontSize="13" fontWeight="700">
+      <rect x="70" y="102" width="135" height="125" rx="10" fill={surfColor} stroke="#F4F6FA" strokeWidth="1.5" />
+      <text x="137" y="150" textAnchor="middle" fill="#0A0D12" fontSize="13" fontWeight="700">
         T_s = {formatHT(Ts, 1)} °C
       </text>
-      <text x="137" y="170" textAnchor="middle" fill="#070D18" fontSize="11" fontWeight="600" className="font-mono-num">
+      <text x="137" y="170" textAnchor="middle" fill="#0A0D12" fontSize="11" fontWeight="600" className="font-mono-num">
         ({formatHT(TsK, 2)} K)
       </text>
-      <text x="137" y="192" textAnchor="middle" fill="#070D18" fontSize="11" fontWeight="600">
+      <text x="137" y="192" textAnchor="middle" fill="#0A0D12" fontSize="11" fontWeight="600">
         A = {formatHT(A, 2)} m² · ε = {formatHT(epsilon, 2)}
       </text>
 
@@ -271,14 +271,14 @@ const DiagramC02: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         Convección: {formatHT(Qconv, 2)} W ({formatHT(shareConvPct, 1)} %)
       </text>
 
-      <path d="M 215 190 Q 235 176 255 190 T 295 190 T 335 190 L 365 190" fill="none" stroke="#F59E0B" strokeWidth="2.6" />
-      <polygon points="365,190 355,184 355,196" fill="#F59E0B" />
-      <text x="235" y="216" fill="#F59E0B" fontSize="11" fontWeight="700">
+      <path d="M 215 190 Q 235 176 255 190 T 295 190 T 335 190 L 365 190" fill="none" stroke="#FBBF24" strokeWidth="2.6" />
+      <polygon points="365,190 355,184 355,196" fill="#FBBF24" />
+      <text x="235" y="216" fill="#FBBF24" fontSize="11" fontWeight="700">
         Radiación T⁴: {formatHT(Qrad, 2)} W ({formatHT(shareRadPct, 1)} %)
       </text>
 
-      <rect x="468" y="36" width="154" height="218" rx="8" fill="#0F1A2E" stroke="#1E314A" />
-      <text x="480" y="60" fill="#2DD4BF" fontSize="11" fontWeight="700">
+      <rect x="468" y="36" width="154" height="218" rx="8" fill="#11161F" stroke="rgba(226,232,240,0.1)" />
+      <text x="480" y="60" fill="#38BDF8" fontSize="11" fontWeight="700">
         RUTAS PARALELAS
       </text>
       <text x="480" y="84" fill="#94A3B8" fontSize="11">
@@ -290,14 +290,14 @@ const DiagramC02: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       <text x="480" y="130" fill="#94A3B8" fontSize="11">
         Q̇_rad (ε·σ·A·ΔT⁴):
       </text>
-      <text x="480" y="148" fill="#F59E0B" fontSize="14" fontWeight="700" className="font-mono-num">
+      <text x="480" y="148" fill="#FBBF24" fontSize="14" fontWeight="700" className="font-mono-num">
         {formatHT(Qrad, 2)} W
       </text>
-      <line x1="480" y1="166" x2="610" y2="166" stroke="#1E314A" />
+      <line x1="480" y1="166" x2="610" y2="166" stroke="rgba(226,232,240,0.1)" />
       <text x="480" y="188" fill="#94A3B8" fontSize="11">
         {Qtotal >= 0 ? 'Total cedido:' : 'Ganancia neta:'}
       </text>
-      <text x="480" y="210" fill="#2DD4BF" fontSize="16" fontWeight="700" className="font-mono-num">
+      <text x="480" y="210" fill="#34D399" fontSize="16" fontWeight="700" className="font-mono-num">
         {formatHT(Qtotal, 2)} W
       </text>
       <text x="480" y="236" fill="#94A3B8" fontSize="10">
@@ -329,46 +329,46 @@ const DiagramC03: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       viewBox="0 0 640 315"
       role="img"
       aria-label={`Ventana doble vidrio de 5 resistencias en serie entre ${formatHT(Ti, 1)} °C y ${formatHT(To, 1)} °C con potencia ${formatHT(Qdot, 2)} W`}
-      className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+      className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
     >
       {/* Capas de izquierda a derecha centradas en 640px (x=36..604) */}
-      <rect x="36" y="48" width="100" height="120" fill={tempToColor(Ti, minT, maxT)} fillOpacity="0.22" stroke="#1E314A" />
-      <text x="86" y="70" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">
+      <rect x="36" y="48" width="100" height="120" fill={tempToColor(Ti, minT, maxT)} fillOpacity="0.2" stroke="rgba(226,232,240,0.1)" />
+      <text x="86" y="70" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">
         Aire int.
       </text>
-      <text x="86" y="88" textAnchor="middle" fill="#F59E0B" fontSize="12" fontWeight="700" className="font-mono-num">
+      <text x="86" y="88" textAnchor="middle" fill="#FBBF24" fontSize="12" fontWeight="700" className="font-mono-num">
         {formatHT(Ti, 1)} °C
       </text>
       <text x="86" y="156" textAnchor="middle" fill="#94A3B8" fontSize="10">
         R_i ({formatHT(resistances[0]?.share ?? 19.2, 1)}%)
       </text>
 
-      <rect x="136" y="48" width="64" height="120" fill="#38BDF8" fillOpacity="0.32" stroke="#38BDF8" strokeWidth="1.5" />
-      <text x="168" y="102" textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="600">
+      <rect x="136" y="48" width="64" height="120" fill="#38BDF8" fillOpacity="0.28" stroke="#38BDF8" strokeWidth="1.5" />
+      <text x="168" y="102" textAnchor="middle" fill="#F4F6FA" fontSize="10" fontWeight="600">
         Vidrio 1
       </text>
       <text x="168" y="118" textAnchor="middle" fill="#CBD5E1" fontSize="10" className="font-mono-num">
         {formatHT(Lg1mm, 1)} mm
       </text>
 
-      <rect x="200" y="48" width="240" height="120" fill="#14223B" stroke="#2DD4BF" strokeWidth="1.5" strokeDasharray="4 3" />
-      <text x="320" y="88" textAnchor="middle" fill="#2DD4BF" fontSize="11" fontWeight="700">
+      <rect x="200" y="48" width="240" height="120" fill="#171E2B" stroke="#34D399" strokeWidth="1.5" strokeDasharray="4 3" />
+      <text x="320" y="88" textAnchor="middle" fill="#34D399" fontSize="11" fontWeight="700">
         Cámara de aire estancado
       </text>
-      <text x="320" y="132" textAnchor="middle" fill="#F1F5F9" fontSize="11" className="font-mono-num">
+      <text x="320" y="132" textAnchor="middle" fill="#F4F6FA" fontSize="11" className="font-mono-num">
         L = {formatHT(Lairmm, 1)} mm · {formatHT(resistances[2]?.share ?? 74, 1)} % de R_t
       </text>
 
-      <rect x="440" y="48" width="64" height="120" fill="#38BDF8" fillOpacity="0.22" stroke="#38BDF8" strokeWidth="1.5" />
-      <text x="472" y="102" textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="600">
+      <rect x="440" y="48" width="64" height="120" fill="#38BDF8" fillOpacity="0.2" stroke="#38BDF8" strokeWidth="1.5" />
+      <text x="472" y="102" textAnchor="middle" fill="#F4F6FA" fontSize="10" fontWeight="600">
         Vidrio 2
       </text>
       <text x="472" y="118" textAnchor="middle" fill="#CBD5E1" fontSize="10" className="font-mono-num">
         {formatHT(Lg2mm, 1)} mm
       </text>
 
-      <rect x="504" y="48" width="100" height="120" fill={tempToColor(To, minT, maxT)} fillOpacity="0.22" stroke="#1E314A" />
-      <text x="554" y="70" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">
+      <rect x="504" y="48" width="100" height="120" fill={tempToColor(To, minT, maxT)} fillOpacity="0.2" stroke="rgba(226,232,240,0.1)" />
+      <text x="554" y="70" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">
         Aire ext.
       </text>
       <text x="554" y="88" textAnchor="middle" fill="#38BDF8" fontSize="12" fontWeight="700" className="font-mono-num">
@@ -385,14 +385,14 @@ const DiagramC03: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         { x: 504, label: 'T_s,o', val: Tso, yOff: 188 },
       ].map((n) => (
         <g key={n.label}>
-          <circle cx={n.x} cy="108" r="4.5" fill="#F59E0B" stroke="#070D18" strokeWidth="1.5" />
-          <text x={n.x} y={n.yOff} textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="700" className="font-mono-num">
+          <circle cx={n.x} cy="108" r="4.5" fill="#FBBF24" stroke="#0A0D12" strokeWidth="1.5" />
+          <text x={n.x} y={n.yOff} textAnchor="middle" fill="#F4F6FA" fontSize="10" fontWeight="700" className="font-mono-num">
             {n.label}={formatHT(n.val, 2)}°C
           </text>
         </g>
       ))}
 
-      <text x="36" y="220" fill="#2DD4BF" fontSize="11" fontWeight="700">
+      <text x="36" y="220" fill="#38BDF8" fontSize="11" fontWeight="700">
         CIRCUITO DE 5 RESISTENCIAS EN SERIE (R_total = {formatHT(Rtotal, 4)} K/W · Q̇ = {formatHT(Qdot, 2)} W)
       </text>
       {resistances.map((r, i) => {
@@ -400,18 +400,18 @@ const DiagramC03: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         const barW = Math.max(8, (r.share / 100) * 96);
         return (
           <g key={r.id}>
-            <rect x={bx} y="234" width="108" height="62" rx="6" fill="#0F1A2E" stroke="#1E314A" />
-            <text x={bx + 8} y="252" fill="#F1F5F9" fontSize="11" fontWeight="700">
+            <rect x={bx} y="234" width="108" height="62" rx="6" fill="#11161F" stroke="rgba(226,232,240,0.1)" />
+            <text x={bx + 8} y="252" fill="#F4F6FA" fontSize="11" fontWeight="700">
               {r.id}
             </text>
-            <text x={bx + 100} y="252" textAnchor="end" fill="#2DD4BF" fontSize="10" className="font-mono-num">
+            <text x={bx + 100} y="252" textAnchor="end" fill="#34D399" fontSize="10" className="font-mono-num">
               {formatHT(r.share, 1)}%
             </text>
             <text x={bx + 8} y="270" fill="#94A3B8" fontSize="10" className="font-mono-num">
               {formatHT(r.R, 4)} K/W
             </text>
-            <rect x={bx + 8} y="280" width="92" height="6" rx="2" fill="#070D18" />
-            <rect x={bx + 8} y="280" width={barW} height="6" rx="2" fill={r.id === 'Rair' ? '#2DD4BF' : '#38BDF8'} />
+            <rect x={bx + 8} y="280" width="92" height="6" rx="2" fill="#0A0D12" />
+            <rect x={bx + 8} y="280" width={barW} height="6" rx="2" fill={r.id === 'Rair' ? '#34D399' : '#38BDF8'} />
           </g>
         );
       })}
@@ -458,7 +458,7 @@ const DiagramC04: React.FC<{
         viewBox="0 0 640 250"
         role="img"
         aria-label={`Termopar esférico de diámetro ${formatHT(Dmm, 2)} mm en gas a ${formatHT(Tgas, 1)} °C, Bi = ${formatHT(Bi, 4)}`}
-        className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+        className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
       >
         {[55, 125, 195].map((yPos) => (
           <g key={yPos}>
@@ -471,19 +471,19 @@ const DiagramC04: React.FC<{
         </text>
 
         <rect x="215" y="18" width="10" height={107 - rPx} fill="#64748B" />
-        <circle cx="220" cy="125" r={rPx} fill={beadColor} stroke="#F1F5F9" strokeWidth="2" />
-        <text x="220" y={125 + rPx + 20} textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="700" className="font-mono-num">
+        <circle cx="220" cy="125" r={rPx} fill={beadColor} stroke="#F4F6FA" strokeWidth="2" />
+        <text x="220" y={125 + rPx + 20} textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="700" className="font-mono-num">
           D = {formatHT(Dmm, 2)} mm · {invalidLumped ? 'Bi ≥ 0,1 BLOQUEADO' : `T(t) = ${formatHT(TAtInspect, 1)} °C`}
         </text>
 
-        <rect x="442" y="24" width="180" height="202" rx="8" fill="#0F1A2E" stroke={invalidLumped ? '#F87171' : '#1E314A'} />
-        <text x="454" y="48" fill={invalidLumped ? '#F87171' : '#2DD4BF'} fontSize="11" fontWeight="700">
+        <rect x="442" y="24" width="180" height="202" rx="8" fill="#11161F" stroke={invalidLumped ? '#F87171' : 'rgba(226,232,240,0.1)'} />
+        <text x="454" y="48" fill={invalidLumped ? '#F87171' : '#34D399'} fontSize="11" fontWeight="700">
           {invalidLumped ? 'MODELO BLOQUEADO' : 'CAPACIDAD CONCENTRADA'}
         </text>
         <text x="454" y="72" fill="#94A3B8" fontSize="11">
           Biot = h·L_c / k:
         </text>
-        <text x="454" y="90" fill={invalidLumped ? '#F87171' : '#2DD4BF'} fontSize="14" fontWeight="700" className="font-mono-num">
+        <text x="454" y="90" fill={invalidLumped ? '#F87171' : '#34D399'} fontSize="14" fontWeight="700" className="font-mono-num">
           {formatHT(Bi, 5)} {invalidLumped ? '≥ 0,10' : '< 0,10'}
         </text>
 
@@ -492,13 +492,13 @@ const DiagramC04: React.FC<{
             <text x="454" y="118" fill="#94A3B8" fontSize="11">
               Constante τ = 1/b:
             </text>
-            <text x="454" y="136" fill="#F1F5F9" fontSize="13" fontWeight="700" className="font-mono-num">
+            <text x="454" y="136" fill="#F4F6FA" fontSize="13" fontWeight="700" className="font-mono-num">
               {formatHT(tau, 3)} s
             </text>
             <text x="454" y="162" fill="#94A3B8" fontSize="11">
               Tiempo meta ({formatHT(targetPct, 1)} %):
             </text>
-            <text x="454" y="180" fill="#F59E0B" fontSize="14" fontWeight="700" className="font-mono-num">
+            <text x="454" y="180" fill="#FBBF24" fontSize="14" fontWeight="700" className="font-mono-num">
               {formatHT(targetTime, 3)} s
             </text>
             <text x="454" y="206" fill="#94A3B8" fontSize="10" className="font-mono-num">
@@ -506,9 +506,14 @@ const DiagramC04: React.FC<{
             </text>
           </>
         ) : (
-          <text x="454" y="126" fill="#94A3B8" fontSize="11">
-            Gradientes internos altos. Reduce D o h.
-          </text>
+          <>
+            <text x="454" y="122" fill="#CBD5E1" fontSize="10.5">
+              Gradientes internos altos.
+            </text>
+            <text x="454" y="140" fill="#94A3B8" fontSize="10.5">
+              Reduce D o h, o aumenta k.
+            </text>
+          </>
         )}
       </svg>
 
@@ -517,7 +522,7 @@ const DiagramC04: React.FC<{
           <button
             type="button"
             onClick={onTogglePlay}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#070D18] hover:bg-[#67D2FB] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#0A0D12] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" aria-hidden="true" /> : <Play className="w-3.5 h-3.5" aria-hidden="true" />}
             {isPlaying ? 'Pausar' : 'Reproducir respuesta'}
@@ -526,7 +531,7 @@ const DiagramC04: React.FC<{
             type="button"
             onClick={onResetPlayback}
             aria-label="Reiniciar tiempo de respuesta"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-lg border border-white/[0.1] bg-[#11161F] text-[#94A3B8] hover:text-[#F4F6FA] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             t = 0
@@ -545,7 +550,7 @@ const DiagramC04: React.FC<{
               onChange={(e) => onScrubTime(parseFloat(e.target.value))}
               className="ft-slider flex-1"
             />
-            <span className="font-mono-num text-xs text-[#2DD4BF] min-w-[4.5rem] text-right">
+            <span className="font-mono-num text-xs text-[#38BDF8] min-w-[4.5rem] text-right">
               {formatHT(tInspect, 2)} s
             </span>
           </div>
@@ -575,53 +580,53 @@ const DiagramC05: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       viewBox="0 0 640 300"
       role="img"
       aria-label={`Intercambiador doble tubo ${flowMode === 'counterflow' ? 'a contraflujo' : 'en flujo paralelo'}: caliente ${formatHT(Thin, 1)} a ${formatHT(Thout, 1)} °C, fría ${formatHT(Tcin, 1)} a ${formatHT(Tcout, 1)} °C, longitud ${formatHT(L, 1)} m`}
-      className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+      className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
     >
       <defs>
         <linearGradient id="hot-pipe" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#F87171" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#FBBF24" stopOpacity="0.65" />
         </linearGradient>
         <linearGradient id="cold-pipe" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={flowMode === 'counterflow' ? '#2DD4BF' : '#38BDF8'} stopOpacity="0.75" />
-          <stop offset="100%" stopColor={flowMode === 'counterflow' ? '#38BDF8' : '#2DD4BF'} stopOpacity="0.75" />
+          <stop offset="0%" stopColor={flowMode === 'counterflow' ? '#34D399' : '#38BDF8'} stopOpacity="0.75" />
+          <stop offset="100%" stopColor={flowMode === 'counterflow' ? '#38BDF8' : '#34D399'} stopOpacity="0.75" />
         </linearGradient>
       </defs>
 
-      <rect x="42" y="64" width="388" height="148" rx="10" fill="url(#hot-pipe)" fillOpacity="0.32" stroke="#F87171" strokeWidth="1.8" />
+      <rect x="42" y="64" width="388" height="148" rx="10" fill="url(#hot-pipe)" fillOpacity="0.3" stroke="#F87171" strokeWidth="1.8" />
       <rect x="42" y="114" width="388" height="48" fill="url(#cold-pipe)" stroke="#38BDF8" strokeWidth="2" />
 
       <line x1="65" y1="88" x2="175" y2="88" stroke="#F87171" strokeWidth="2.4" className="ft-flow-dash" />
       <polygon points="175,88 165,83 165,93" fill="#F87171" />
-      <line x1="275" y1="88" x2="395" y2="88" stroke="#F59E0B" strokeWidth="2.4" className="ft-flow-dash" />
-      <polygon points="395,88 385,83 385,93" fill="#F59E0B" />
+      <line x1="275" y1="88" x2="395" y2="88" stroke="#FBBF24" strokeWidth="2.4" className="ft-flow-dash" />
+      <polygon points="395,88 385,83 385,93" fill="#FBBF24" />
 
       {flowMode === 'counterflow' ? (
         <>
-          <line x1="395" y1="138" x2="275" y2="138" stroke="#F1F5F9" strokeWidth="2.4" className="ft-flow-dash" />
-          <polygon points="275,138 285,133 285,143" fill="#F1F5F9" />
-          <line x1="185" y1="138" x2="65" y2="138" stroke="#F1F5F9" strokeWidth="2.4" className="ft-flow-dash" />
-          <polygon points="65,138 75,133 75,143" fill="#F1F5F9" />
+          <line x1="395" y1="138" x2="275" y2="138" stroke="#F4F6FA" strokeWidth="2.4" className="ft-flow-dash" />
+          <polygon points="275,138 285,133 285,143" fill="#F4F6FA" />
+          <line x1="185" y1="138" x2="65" y2="138" stroke="#F4F6FA" strokeWidth="2.4" className="ft-flow-dash" />
+          <polygon points="65,138 75,133 75,143" fill="#F4F6FA" />
         </>
       ) : (
         <>
-          <line x1="65" y1="138" x2="185" y2="138" stroke="#F1F5F9" strokeWidth="2.4" className="ft-flow-dash" />
-          <polygon points="185,138 175,133 175,143" fill="#F1F5F9" />
-          <line x1="275" y1="138" x2="395" y2="138" stroke="#F1F5F9" strokeWidth="2.4" className="ft-flow-dash" />
-          <polygon points="395,138 385,133 385,143" fill="#F1F5F9" />
+          <line x1="65" y1="138" x2="185" y2="138" stroke="#F4F6FA" strokeWidth="2.4" className="ft-flow-dash" />
+          <polygon points="185,138 175,133 175,143" fill="#F4F6FA" />
+          <line x1="275" y1="138" x2="395" y2="138" stroke="#F4F6FA" strokeWidth="2.4" className="ft-flow-dash" />
+          <polygon points="395,138 385,133 385,143" fill="#F4F6FA" />
         </>
       )}
 
       <text x="42" y="48" fill="#F87171" fontSize="11" fontWeight="700" className="font-mono-num">
         T_h,ent = {formatHT(Thin, 1)} °C (ṁ_h={formatHT(mh, 2)} kg/s)
       </text>
-      <text x="42" y="236" fill="#2DD4BF" fontSize="11" fontWeight="700" className="font-mono-num">
+      <text x="42" y="236" fill="#34D399" fontSize="11" fontWeight="700" className="font-mono-num">
         {flowMode === 'counterflow'
           ? `T_c,sal = ${formatHT(Tcout, 1)} °C`
           : `T_c,ent = ${formatHT(Tcin, 1)} °C`}
       </text>
 
-      <text x="430" y="48" textAnchor="end" fill="#F59E0B" fontSize="11" fontWeight="700" className="font-mono-num">
+      <text x="430" y="48" textAnchor="end" fill="#FBBF24" fontSize="11" fontWeight="700" className="font-mono-num">
         T_h,sal = {formatHT(Thout, 2)} °C
       </text>
       <text x="430" y="236" textAnchor="end" fill="#38BDF8" fontSize="11" fontWeight="700" className="font-mono-num">
@@ -634,8 +639,8 @@ const DiagramC05: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
         Tubo interior D = {formatHT(Dcm, 2)} cm · {flowMode === 'counterflow' ? 'Contraflujo' : 'Flujo paralelo'}
       </text>
 
-      <rect x="454" y="28" width="168" height="240" rx="8" fill="#0F1A2E" stroke="#1E314A" />
-      <text x="466" y="52" fill="#2DD4BF" fontSize="11" fontWeight="700">
+      <rect x="454" y="28" width="168" height="240" rx="8" fill="#11161F" stroke="rgba(226,232,240,0.1)" />
+      <text x="466" y="52" fill="#38BDF8" fontSize="11" fontWeight="700">
         DIMENSIONAMIENTO
       </text>
       <text x="466" y="76" fill="#94A3B8" fontSize="11">
@@ -647,19 +652,19 @@ const DiagramC05: React.FC<{ data: Record<string, unknown> }> = ({ data }) => {
       <text x="466" y="120" fill="#94A3B8" fontSize="11">
         LMTD (ΔT_lm):
       </text>
-      <text x="466" y="138" fill="#F1F5F9" fontSize="13" fontWeight="700" className="font-mono-num">
+      <text x="466" y="138" fill="#F4F6FA" fontSize="13" fontWeight="700" className="font-mono-num">
         {formatHT(lmtd, 2)} K
       </text>
       <text x="466" y="164" fill="#94A3B8" fontSize="11">
         Área A = π·D·L:
       </text>
-      <text x="466" y="182" fill="#F1F5F9" fontSize="13" fontWeight="700" className="font-mono-num">
+      <text x="466" y="182" fill="#F4F6FA" fontSize="13" fontWeight="700" className="font-mono-num">
         {formatHT(A, 3)} m²
       </text>
       <text x="466" y="208" fill="#94A3B8" fontSize="11">
         Longitud L:
       </text>
-      <text x="466" y="226" fill="#F59E0B" fontSize="15" fontWeight="700" className="font-mono-num">
+      <text x="466" y="226" fill="#FBBF24" fontSize="15" fontWeight="700" className="font-mono-num">
         {formatHT(L, 2)} m
       </text>
       <text x="466" y="252" fill="#94A3B8" fontSize="10" className="font-mono-num">

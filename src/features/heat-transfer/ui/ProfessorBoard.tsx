@@ -90,12 +90,12 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
       className="ft-panel p-5 sm:p-6 space-y-5"
     >
       {/* Encabezado */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1E314A] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
         <div className="space-y-1">
-          <div className="text-xs font-medium text-[#2DD4BF]">
-            Pizarra del Profesor · {evaluation.steps.length} pasos recalculables en tiempo real
+          <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+            Pizarra del Profesor · {evaluation.steps.length} pasos recalculables
           </div>
-          <h3 className="font-display text-lg font-bold text-[#F1F5F9]">
+          <h3 className="font-display text-lg font-bold text-[#F4F6FA]">
             Desarrollo matemático completo — {evaluation.caseId}
           </h3>
           <p className="text-xs text-[#94A3B8]">
@@ -111,8 +111,8 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
               aria-pressed={onlyAffected}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                 onlyAffected
-                  ? 'bg-[#1A1611] border-[#F59E0B] text-[#F59E0B]'
-                  : 'bg-[#091120] border-[#1E314A] text-[#94A3B8] hover:text-[#F1F5F9]'
+                  ? 'bg-[#FBBF24]/10 border-[#FBBF24]/45 text-[#FBBF24]'
+                  : 'bg-[#0D1118] border-white/[0.1] text-[#94A3B8] hover:text-[#F4F6FA]'
               }`}
             >
               {onlyAffected ? 'Mostrar todos los pasos' : 'Filtrar pasos recalculados'}
@@ -121,7 +121,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 transition-colors cursor-pointer whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
             Exportar cálculo JSON
@@ -140,7 +140,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
               <button
                 type="button"
                 onClick={() => setRevealedCount((c) => Math.min(evaluation.steps.length, c + 1))}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#070D18] hover:bg-[#67D2FB] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#38BDF8] text-[#0A0D12] hover:bg-[#7DD3FC] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                 Revelar siguiente paso
@@ -150,7 +150,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
               <button
                 type="button"
                 onClick={() => setRevealedCount(evaluation.steps.length)}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#1E314A] bg-[#14223B] text-[#F1F5F9] hover:border-[#2DD4BF] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#171E2B] text-[#F4F6FA] hover:border-[#38BDF8]/60 transition-colors cursor-pointer whitespace-nowrap"
               >
                 Ver desarrollo del profesor
               </button>
@@ -158,7 +158,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
               <button
                 type="button"
                 onClick={() => setRevealedCount(0)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#1E314A] bg-[#14223B] text-[#94A3B8] hover:text-[#F1F5F9] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#171E2B] text-[#94A3B8] hover:text-[#F4F6FA] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
                 Ocultar desarrollo
@@ -172,17 +172,17 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
       {evaluation.blockingIssue && (
         <div
           role="alert"
-          className="bg-[#1D1219] border border-[#F87171]/70 rounded-xl p-4 space-y-2"
+          className="bg-[#F87171]/[0.08] border border-[#F87171]/45 rounded-xl p-4 space-y-2"
         >
           <div className="flex items-center gap-2 text-sm font-semibold text-[#F87171]">
             <ShieldAlert className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>Evaluación detenida por validez científica ({evaluation.blockingIssue.code})</span>
           </div>
-          <p className="text-sm text-[#F1F5F9]">{evaluation.blockingIssue.message}</p>
+          <p className="text-sm text-[#F4F6FA]">{evaluation.blockingIssue.message}</p>
           <p className="text-xs text-[#CBD5E1] leading-relaxed">
-            <strong className="text-[#F1F5F9]">Fundamento físico:</strong> {evaluation.blockingIssue.physicalExplanation}
+            <strong className="text-[#F4F6FA]">Fundamento físico:</strong> {evaluation.blockingIssue.physicalExplanation}
           </p>
-          <p className="text-xs text-[#2DD4BF]">
+          <p className="text-xs text-[#34D399]">
             <strong>Corrección sugerida:</strong> {evaluation.blockingIssue.suggestedFix}
           </p>
         </div>
@@ -195,9 +195,9 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
             <div
               key={idx}
               role="status"
-              className="bg-[#1A1611] border border-[#F59E0B]/45 rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#F1F5F9]"
+              className="bg-[#FBBF24]/[0.07] border border-[#FBBF24]/35 rounded-xl px-4 py-3 flex items-start gap-2.5 text-xs text-[#F4F6FA]"
             >
-              <AlertTriangle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" aria-hidden="true" />
+              <AlertTriangle className="w-4 h-4 text-[#FBBF24] shrink-0 mt-0.5" aria-hidden="true" />
               <span>{w}</span>
             </div>
           ))}
@@ -221,10 +221,10 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                 key={step.id}
                 className={`rounded-xl border p-4 transition-colors space-y-2.5 ${
                   step.validity === 'blocked'
-                    ? 'bg-[#1D1219] border-[#F87171]/70'
+                    ? 'bg-[#F87171]/[0.07] border-[#F87171]/45'
                     : affected
-                    ? 'bg-[#132038] border-[#F59E0B]/55'
-                    : 'bg-[#091120] border-[#1E314A]'
+                    ? 'bg-[#171E2B] border-[#FBBF24]/40'
+                    : 'bg-[#0D1118] border-white/[0.08]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -232,7 +232,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                     <span className="font-mono-num text-xs font-bold text-[#38BDF8]">
                       {String(step.position).padStart(2, '0')}.
                     </span>
-                    <h4 className="font-display text-sm font-semibold text-[#F1F5F9]">
+                    <h4 className="font-display text-sm font-semibold text-[#F4F6FA]">
                       {step.label}
                     </h4>
                   </div>
@@ -241,7 +241,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                     {affected && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#F59E0B] font-medium">Recalculado</span>
+                        <span className="text-[#FBBF24] font-medium">Recalculado</span>
                       </>
                     )}
                   </div>
@@ -249,14 +249,14 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
 
                 <p className="text-xs text-[#CBD5E1] leading-relaxed">{step.why}</p>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 bg-[#0F1A2E] border border-[#1E314A] rounded-lg p-3.5">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 bg-[#11161F] border border-white/[0.08] rounded-lg p-3.5">
                   <div>
                     <div className="text-[11px] text-[#94A3B8] mb-1">Ecuación simbólica</div>
-                    <MathBlock latex={step.formulaLatex} display className="text-xs sm:text-sm text-[#F1F5F9]" />
+                    <MathBlock latex={step.formulaLatex} display className="text-xs sm:text-sm text-[#F4F6FA]" />
                   </div>
                   <div>
                     <div className="text-[11px] text-[#94A3B8] mb-1">Sustitución con valores actuales</div>
-                    <MathBlock latex={step.substitutionLatex} display className="text-xs sm:text-sm text-[#2DD4BF]" />
+                    <MathBlock latex={step.substitutionLatex} display className="text-xs sm:text-sm text-[#38BDF8]" />
                   </div>
                 </div>
 
@@ -264,7 +264,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                   <div className="flex flex-wrap items-center gap-3 text-[#94A3B8]">
                     <span>
                       Resultado:{' '}
-                      <strong className="font-mono-num text-[#F1F5F9]">
+                      <strong className="font-mono-num text-[#F4F6FA]">
                         {step.displayValue}{' '}
                         {step.unit !== 'arreglo' && step.unit !== 'SI' && step.unit !== 'nodos' ? step.unit : ''}
                       </strong>
@@ -284,7 +284,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                         setExpandedAlgebra((prev) => ({ ...prev, [step.id]: !prev[step.id] }))
                       }
                       aria-expanded={algebraOpen}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:text-[#67D2FB] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:text-[#7DD3FC] cursor-pointer"
                     >
                       {algebraOpen ? (
                         <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -297,7 +297,7 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                 </div>
 
                 {algebraOpen && step.algebraNote && (
-                  <div className="text-xs text-[#F1F5F9] bg-[#14223B] border border-[#1E314A] rounded-lg p-3 leading-relaxed">
+                  <div className="text-xs text-[#F4F6FA] bg-[#171E2B] border border-white/[0.08] rounded-lg p-3 leading-relaxed">
                     {step.algebraNote}
                   </div>
                 )}
@@ -309,8 +309,8 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
 
       {/* Auditoría de invariantes físicos */}
       {evaluation.checks.length > 0 && (
-        <div className="pt-3 border-t border-[#1E314A] space-y-2.5">
-          <div className="text-xs font-semibold text-[#F1F5F9]">
+        <div className="pt-3 border-t border-white/[0.08] space-y-2.5">
+          <div className="text-xs font-semibold text-[#F4F6FA]">
             Comprobación automática de invariantes y unidades
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
@@ -320,11 +320,11 @@ export const ProfessorBoard: React.FC<ProfessorBoardProps> = ({
                 className="ft-well p-3 flex items-start gap-2"
               >
                 {chk.passed && chk.severity === 'info' ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#2DD4BF] shrink-0 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" aria-hidden="true" />
                 ) : (
                   <AlertTriangle
                     className={`w-4 h-4 shrink-0 mt-0.5 ${
-                      chk.severity === 'error' ? 'text-[#F87171]' : 'text-[#F59E0B]'
+                      chk.severity === 'error' ? 'text-[#F87171]' : 'text-[#FBBF24]'
                     }`}
                     aria-hidden="true"
                   />

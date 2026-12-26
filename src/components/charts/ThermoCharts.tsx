@@ -131,17 +131,17 @@ export const SciChart: React.FC<SciChartProps> = ({
   }, [series]);
 
   return (
-    <div className="rounded-2xl border border-[#1E314A] bg-[#0F1A2E] p-4 sm:p-5 flex flex-col gap-3 shadow-[0_10px_28px_-14px_rgba(2,6,16,0.75)]">
+    <div className="rounded-2xl border border-white/[0.08] bg-[#11161F] p-5 flex flex-col gap-3.5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h4 className="font-display text-sm sm:text-base font-bold text-[#F1F5F9]">{title}</h4>
+          <h4 className="font-display text-sm sm:text-base font-bold text-[#F4F6FA]">{title}</h4>
           {subtitle && <p className="text-xs text-[#94A3B8] mt-0.5">{subtitle}</p>}
         </div>
         <button
           type="button"
           onClick={() => setShowTable((prev) => !prev)}
           aria-pressed={showTable}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#1E314A] bg-[#14223B] text-[#CBD5E1] hover:text-[#F1F5F9] hover:border-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#CBD5E1] hover:text-[#F4F6FA] hover:border-[#38BDF8]/60 transition-colors cursor-pointer whitespace-nowrap"
         >
           <Table className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
           {showTable ? 'Ver gráfico' : 'Tabla equivalente'}
@@ -172,9 +172,9 @@ export const SciChart: React.FC<SciChartProps> = ({
       </div>
 
       {showTable ? (
-        <div className="max-h-64 overflow-auto border border-[#1E314A] rounded-xl bg-[#070D18]">
+        <div className="max-h-64 overflow-auto border border-white/[0.08] rounded-xl bg-[#0A0D12]">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="sticky top-0 bg-[#14223B] text-[#94A3B8]">
+            <thead className="sticky top-0 bg-[#11161F] text-[#94A3B8]">
               <tr>
                 <th className="py-2 px-3 font-semibold">Serie / Estado</th>
                 <th className="py-2 px-3 font-semibold">{xLabel}</th>
@@ -182,7 +182,7 @@ export const SciChart: React.FC<SciChartProps> = ({
                 <th className="py-2 px-3 font-semibold">Detalle</th>
               </tr>
             </thead>
-            <tbody className="font-mono-num text-[#F1F5F9]">
+            <tbody className="font-mono-num text-[#F4F6FA]">
               {(tableRows.length > 0
                 ? tableRows
                 : series[0]?.points.slice(0, 20).map((p, i) => ({
@@ -193,7 +193,7 @@ export const SciChart: React.FC<SciChartProps> = ({
                     extra: p.extra,
                   })) ?? []
               ).map((r, idx) => (
-                <tr key={idx} className="border-t border-[#1E314A]/60 hover:bg-[#0F1A2E]/60">
+                <tr key={idx} className="border-t border-white/[0.06] hover:bg-white/[0.02]">
                   <td className="py-2 px-3 font-sans">{r.label}</td>
                   <td className="py-2 px-3">{formatCL(r.x, xDecimals)}</td>
                   <td className="py-2 px-3">{formatCL(r.y, yDecimals)}</td>
@@ -209,7 +209,7 @@ export const SciChart: React.FC<SciChartProps> = ({
             viewBox={`0 0 ${width} ${height}`}
             role="img"
             aria-label={`${title}: eje X ${xLabel}, eje Y ${yLabel}`}
-            className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+            className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.07]"
           >
             {/* Grilla horizontal y ticks Y */}
             {yTicks.map((yt, idx) => {
@@ -221,8 +221,8 @@ export const SciChart: React.FC<SciChartProps> = ({
                     y1={py}
                     x2={width - pad.right}
                     y2={py}
-                    stroke="#1E314A"
-                    strokeOpacity="0.8"
+                    stroke="#334155"
+                    strokeOpacity="0.45"
                     strokeDasharray="2 3"
                   />
                   <text
@@ -249,8 +249,8 @@ export const SciChart: React.FC<SciChartProps> = ({
                     y1={pad.top}
                     x2={px}
                     y2={pad.top + plotH}
-                    stroke="#1E314A"
-                    strokeOpacity="0.8"
+                    stroke="#334155"
+                    strokeOpacity="0.45"
                     strokeDasharray="2 3"
                   />
                   <text
@@ -371,7 +371,7 @@ export const SciChart: React.FC<SciChartProps> = ({
                             cy={cy}
                             r={pt.id ? 4.5 : 3}
                             fill={s.color}
-                            stroke="#070D18"
+                            stroke="#0A0D12"
                             strokeWidth="1.5"
                             tabIndex={0}
                             aria-label={`${s.name} ${pt.label ?? pt.id ?? ''}: x=${formatCL(pt.x, xDecimals)}, y=${formatCL(pt.y, yDecimals)}`}
@@ -409,12 +409,12 @@ export const SciChart: React.FC<SciChartProps> = ({
           {hoveredNode && (
             <div
               role="status"
-              className="mt-2 px-3.5 py-2 rounded-lg bg-[#14223B] border border-[#38BDF8]/50 text-xs text-[#F1F5F9] flex flex-wrap items-center justify-between gap-2"
+              className="mt-2 px-3.5 py-2 rounded-lg bg-[#0D1118] border border-[#38BDF8]/40 text-xs text-[#F4F6FA] flex flex-wrap items-center justify-between gap-2"
             >
               <span className="font-medium">
                 {hoveredNode.pt.label || hoveredNode.pt.id || hoveredNode.seriesName}
               </span>
-              <span className="font-mono-num text-[#2DD4BF]">
+              <span className="font-mono-num text-[#38BDF8]">
                 ({formatCL(hoveredNode.pt.x, xDecimals)}, {formatCL(hoveredNode.pt.y, yDecimals)})
                 {hoveredNode.pt.extra ? ` · ${hoveredNode.pt.extra}` : ''}
               </span>
@@ -457,53 +457,53 @@ export const SankeyEnergyDiagram: React.FC<SankeyProps> = ({
   const outPct = Math.max(0, 100 - wPct - uPct);
 
   return (
-    <div className="rounded-2xl border border-[#1E314A] bg-[#0F1A2E] p-4 sm:p-5 space-y-3 shadow-[0_10px_28px_-14px_rgba(2,6,16,0.75)]">
-      <h4 className="font-display text-sm sm:text-base font-bold text-[#F1F5F9]">{title}</h4>
+    <div className="rounded-2xl border border-white/[0.08] bg-[#11161F] p-5 space-y-4">
+      <h4 className="font-display text-sm sm:text-base font-bold text-[#F4F6FA]">{title}</h4>
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center text-xs">
-        <div className="rounded-xl bg-[#070D18] border border-[#F59E0B]/40 p-3.5">
+        <div className="rounded-xl bg-[#0A0D12] border border-white/[0.08] p-3.5">
           <div className="text-[#94A3B8]">{qInLabel}</div>
-          <div className="font-mono-num text-base font-bold text-[#F59E0B] mt-1">
+          <div className="font-mono-num text-base font-bold text-[#FBBF24] mt-1">
             {formatCL(qInVal, 1)} <span className="text-xs font-normal">{unit}</span>
           </div>
           <div className="text-[#94A3B8] mt-0.5">100,0 % entrada térmica</div>
         </div>
 
-        <div className="sm:col-span-3 space-y-2.5">
+        <div className="sm:col-span-3 space-y-3">
           <div>
-            <div className="flex justify-between mb-1">
-              <span className="text-[#F1F5F9] font-medium">{wNetLabel}</span>
-              <span className="font-mono-num text-[#2DD4BF] font-semibold">
+            <div className="flex justify-between mb-1.5">
+              <span className="text-[#F4F6FA] font-medium">{wNetLabel}</span>
+              <span className="font-mono-num text-[#38BDF8] font-semibold">
                 {formatCL(wNetVal, 1)} {unit} ({formatCL(wPct, 1)} %)
               </span>
             </div>
-            <div className="h-3 rounded-full bg-[#070D18] overflow-hidden border border-[#1E314A]">
-              <div className="h-full bg-gradient-to-r from-[#2DD4BF] to-[#38BDF8]" style={{ width: `${wPct}%` }} />
+            <div className="h-2.5 rounded-full bg-[#0A0D12] overflow-hidden border border-white/[0.07]">
+              <div className="h-full bg-[#38BDF8]" style={{ width: `${wPct}%` }} />
             </div>
           </div>
 
           {qUsefulLabel && qUsefulVal > 0 && (
             <div>
-              <div className="flex justify-between mb-1">
-                <span className="text-[#F1F5F9] font-medium">{qUsefulLabel}</span>
-                <span className="font-mono-num text-[#38BDF8] font-semibold">
+              <div className="flex justify-between mb-1.5">
+                <span className="text-[#F4F6FA] font-medium">{qUsefulLabel}</span>
+                <span className="font-mono-num text-[#34D399] font-semibold">
                   {formatCL(qUsefulVal, 1)} {unit} ({formatCL(uPct, 1)} %)
                 </span>
               </div>
-              <div className="h-3 rounded-full bg-[#070D18] overflow-hidden border border-[#1E314A]">
-                <div className="h-full bg-[#38BDF8]" style={{ width: `${uPct}%` }} />
+              <div className="h-2.5 rounded-full bg-[#0A0D12] overflow-hidden border border-white/[0.07]">
+                <div className="h-full bg-[#34D399]" style={{ width: `${uPct}%` }} />
               </div>
             </div>
           )}
 
           <div>
-            <div className="flex justify-between mb-1">
+            <div className="flex justify-between mb-1.5">
               <span className="text-[#94A3B8]">{qOutLabel}</span>
               <span className="font-mono-num text-[#CBD5E1]">
                 {formatCL(qOutVal, 1)} {unit} ({formatCL(outPct, 1)} %)
               </span>
             </div>
-            <div className="h-3 rounded-full bg-[#070D18] overflow-hidden border border-[#1E314A]">
-              <div className="h-full bg-[#F59E0B]/70" style={{ width: `${outPct}%` }} />
+            <div className="h-2.5 rounded-full bg-[#0A0D12] overflow-hidden border border-white/[0.07]">
+              <div className="h-full bg-[#FBBF24]/70" style={{ width: `${outPct}%` }} />
             </div>
           </div>
         </div>

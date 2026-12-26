@@ -189,16 +189,16 @@ export const RankineSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       <ModuleHero
-        eyebrow="Simulador 4 · MEC110_9 · Agua/Vapor IAPWS-IF97 Real (Regiones 1, 2 y 4)"
+        eyebrow="Simulador 04 · MEC110_9 · Agua/Vapor IAPWS-IF97 Real (Regiones 1, 2 y 4)"
         title="Planta de Vapor Rankine, Recalentamiento y Regeneración 4×4"
         subtitle="Campana real IAPWS-IF97, trazado de 1 kg de vapor en extracciones CAA/CAC y auditoría de matriz 4×4 en Caso 4C."
-        accent="teal"
+        accent="cyan"
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={restoreDefaults}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Restaurar valores de cátedra
@@ -207,9 +207,9 @@ export const RankineSimulator: React.FC = () => {
               type="button"
               disabled={!activeData}
               onClick={exportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#2DD4BF] hover:border-[#2DD4BF] disabled:opacity-40 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 disabled:opacity-40 cursor-pointer whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Exportar estados CSV
             </button>
           </div>
@@ -234,8 +234,8 @@ export const RankineSimulator: React.FC = () => {
               }}
               className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#14223B] border-[#2DD4BF]/80 text-[#F1F5F9]'
-                  : 'bg-[#0F1A2E] border-[#1E314A] text-[#94A3B8] hover:border-[#2C4668] hover:text-[#F1F5F9]'
+                  ? 'bg-[#171E2B] border-[#38BDF8]/60 text-[#F4F6FA]'
+                  : 'bg-[#11161F] border-white/[0.08] text-[#94A3B8] hover:border-white/[0.16] hover:text-[#F4F6FA]'
               }`}
             >
               <div className="font-display text-sm font-semibold">{opt.label}</div>
@@ -250,28 +250,28 @@ export const RankineSimulator: React.FC = () => {
         <button
           type="button"
           onClick={() => applyPreset('4a-ideal')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           4A Ideal (300 MW, 10 MPa, 500 °C)
         </button>
         <button
           type="button"
           onClick={() => applyPreset('4a-real')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           4A Real (η_T = η_B = 85 %)
         </button>
         <button
           type="button"
           onClick={() => applyPreset('4b')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           4B Recalentamiento (9 MPa, x≥0,90)
         </button>
         <button
           type="button"
           onClick={() => applyPreset('4c')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           4C Regenerativo 250 MW (11 est.)
         </button>
@@ -286,25 +286,25 @@ export const RankineSimulator: React.FC = () => {
 
       {/* Submodo dual obligatorio para Caso 4C */}
       {mode === 'regenerative-4c' && (
-        <div className="ft-panel border-[#F59E0B]/45 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="ft-panel border-[#FBBF24]/35 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 max-w-2xl">
-            <div className="text-xs font-semibold text-[#F59E0B] flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-[#FBBF24] flex items-center gap-1.5">
               <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Auditoría científica Caso 4C · Modo dual transparente</span>
             </div>
             <p className="text-xs text-[#CBD5E1] leading-relaxed">
-              Alterna entre la transcripción literal previa (<strong className="text-[#F1F5F9]">w_B2 = 0,5365 kJ/kg</strong>) y el cálculo físico consistente con IAPWS-IF97 (<strong className="text-[#2DD4BF]">w_B2 = v3·(p4−p3) ≈ 13,09 kJ/kg</strong>).
+              Alterna entre la transcripción literal previa (<strong className="text-[#F4F6FA]">w_B2 = 0,5365 kJ/kg</strong>) y el cálculo físico consistente con IAPWS-IF97 (<strong className="text-[#34D399]">w_B2 = v3·(p4−p3) ≈ 13,09 kJ/kg</strong>).
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#0D1118] border border-white/[0.08] shrink-0">
             <button
               type="button"
               onClick={() => setRegenSubmode('if97-consistent')}
               aria-pressed={regenSubmode === 'if97-consistent'}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg border cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg cursor-pointer transition-colors ${
                 regenSubmode === 'if97-consistent'
-                  ? 'bg-[#2DD4BF] text-[#070D18] border-[#2DD4BF]'
-                  : 'bg-[#091120] text-[#94A3B8] border-[#1E314A] hover:text-[#F1F5F9]'
+                  ? 'bg-[#38BDF8] text-[#0A0D12]'
+                  : 'text-[#94A3B8] hover:text-[#F4F6FA]'
               }`}
             >
               Modo Consistencia Física IF97
@@ -313,10 +313,10 @@ export const RankineSimulator: React.FC = () => {
               type="button"
               onClick={() => setRegenSubmode('lecture-reference')}
               aria-pressed={regenSubmode === 'lecture-reference'}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg border cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg cursor-pointer transition-colors ${
                 regenSubmode === 'lecture-reference'
-                  ? 'bg-[#F59E0B] text-[#070D18] border-[#F59E0B]'
-                  : 'bg-[#091120] text-[#94A3B8] border-[#1E314A] hover:text-[#F1F5F9]'
+                  ? 'bg-[#FBBF24] text-[#0A0D12]'
+                  : 'text-[#94A3B8] hover:text-[#F4F6FA]'
               }`}
             >
               Modo Referencia de Cátedra
@@ -327,10 +327,15 @@ export const RankineSimulator: React.FC = () => {
 
       {/* Controles + KPIs + Esquema */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-4 ft-panel p-5 space-y-3.5">
-          <h3 className="font-display text-sm font-bold text-[#F1F5F9] border-b border-[#1E314A] pb-2.5">
-            Controles de planta de vapor
-          </h3>
+        <div className="xl:col-span-4 ft-panel p-5 space-y-3.5 xl:sticky xl:top-20">
+          <div className="border-b border-white/[0.08] pb-2.5">
+            <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+              01 · Parámetros de entrada
+            </div>
+            <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+              Controles de planta de vapor
+            </h3>
+          </div>
 
           <InstrumentSlider id="rk-pboiler" label="Presión caldera p_alta" value={pBoilerMPa} min={1} max={18} step={0.5} unit="MPa" onChange={setPBoilerMPa} />
           <InstrumentSlider id="rk-tboiler" label="Temperatura entrada turbina T_alta" value={TBoilerC} min={250} max={650} step={10} unit="°C" onChange={setTBoilerC} />
@@ -376,14 +381,14 @@ export const RankineSimulator: React.FC = () => {
           )}
 
           {mode === 'regenerative-4c' && (
-            <div className="space-y-3 pt-2 border-t border-[#1E314A]">
+            <div className="space-y-3 pt-2 border-t border-white/[0.08]">
               <InstrumentSlider id="rk-pcac" label="Presión extracción CAC" value={pCacMPa} min={0.4} max={4.0} step={0.1} unit="MPa" onChange={setPCacMPa} />
               <InstrumentSlider id="rk-pcaa" label="Presión extracción CAA" value={pCaaMPa} min={0.05} max={1.5} step={0.05} unit="MPa" onChange={setPCaaMPa} />
             </div>
           )}
 
           {mode === 'cogeneration-binary' && (
-            <div className="space-y-3 pt-2 border-t border-[#1E314A]">
+            <div className="space-y-3 pt-2 border-t border-white/[0.08]">
               <InstrumentSlider id="rk-qproc" label="Calor útil de proceso Q̇_útil" value={processHeatMW} min={10} max={200} step={5} unit="MW" onChange={setProcessHeatMW} />
               <InstrumentSlider id="rk-qfuel" label="Aporte combustible Q̇_comb" value={fuelInputMW} min={50} max={400} step={5} unit="MW" onChange={setFuelInputMW} />
             </div>
@@ -394,7 +399,7 @@ export const RankineSimulator: React.FC = () => {
           {!result.ok ? (
             <div
               role="alert"
-              className="bg-[#1D1219] border border-[#F87171]/60 rounded-xl p-5 text-sm text-[#F87171] space-y-1.5"
+              className="bg-[#F87171]/[0.08] border border-[#F87171]/45 rounded-xl p-5 text-sm text-[#F87171] space-y-1.5"
             >
               <div className="font-semibold">{result.error.message}</div>
               <p className="text-xs text-[#CBD5E1]">{result.error.physicalExplanation}</p>
@@ -445,15 +450,20 @@ export const RankineSimulator: React.FC = () => {
               {/* Esquema interactivo planta de vapor */}
               <div className="ft-panel p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
-                    Esquema de planta de vapor e inspección de estados
-                  </h3>
+                  <div>
+                    <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#94A3B8]">
+                      02 · Visualización de planta
+                    </div>
+                    <h3 className="font-display text-sm font-bold text-[#F4F6FA]">
+                      Esquema de planta de vapor e inspección de estados
+                    </h3>
+                  </div>
                   <div className="flex items-center gap-3 text-[11px] text-[#94A3B8]">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]" aria-hidden="true" /> Líquido / condensado
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-sm bg-[#2DD4BF]" aria-hidden="true" /> Mezcla bifásica
+                      <span className="w-2.5 h-2.5 rounded-sm bg-[#34D399]" aria-hidden="true" /> Mezcla bifásica
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm bg-[#F87171]" aria-hidden="true" /> Vapor sobrecalentado
@@ -471,19 +481,19 @@ export const RankineSimulator: React.FC = () => {
                 {inspectedState && (
                   <div className="ft-well px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div>
-                      <span className="font-mono-num font-bold text-[#2DD4BF]">
+                      <span className="font-mono-num font-bold text-[#38BDF8]">
                         Estado {inspectedState.id}
                       </span>{' '}
-                      <span className="text-[#F1F5F9] font-medium">· {inspectedState.label}</span>
+                      <span className="text-[#F4F6FA] font-medium">· {inspectedState.label}</span>
                       <span className="text-[#94A3B8] ml-2">({inspectedState.phaseLabel})</span>
                     </div>
-                    <div className="font-mono-num text-[#F1F5F9] flex flex-wrap gap-3">
+                    <div className="font-mono-num text-[#F4F6FA] flex flex-wrap gap-3">
                       <span>p={formatCL(inspectedState.pKPa, 1)} kPa</span>
                       <span>T={formatCL(inspectedState.TC, 2)} °C</span>
                       <span>h={formatCL(inspectedState.hKJkg, 2)} kJ/kg</span>
                       <span>s={formatCL(inspectedState.sKJkgK, 4)} kJ/(kg·K)</span>
                       {inspectedState.quality !== null && (
-                        <span className="text-[#2DD4BF]">
+                        <span className="text-[#34D399]">
                           x={formatCL(inspectedState.quality * 100, 2)} %
                         </span>
                       )}
@@ -492,7 +502,7 @@ export const RankineSimulator: React.FC = () => {
                 )}
 
                 {activeData.reheatInterpTrace && activeData.reheatInterpTrace.length > 0 && (
-                  <div className="bg-[#091120] border border-[#38BDF8]/35 rounded-xl p-3.5 text-xs space-y-1">
+                  <div className="bg-[#0D1118] border border-[#38BDF8]/30 rounded-xl p-3.5 text-xs space-y-1">
                     <div className="font-semibold text-[#38BDF8]">
                       Traza de interpolación lineal e inversión IF97 (Caso 4B)
                     </div>
@@ -534,7 +544,7 @@ export const RankineSimulator: React.FC = () => {
                 {
                   id: 'rk-cycle',
                   name: 'Estados del ciclo Rankine',
-                  color: '#F59E0B',
+                  color: '#FBBF24',
                   showNodes: true,
                   points: activeData.states.map((st) => ({
                     id: st.id,
@@ -549,14 +559,14 @@ export const RankineSimulator: React.FC = () => {
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 ft-panel px-4 py-2.5">
-                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#091120] border border-[#1E314A] text-xs">
+                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#0D1118] border border-white/[0.08] text-xs">
                   <button
                     type="button"
                     onClick={() => setSecondaryChart('hs')}
                     className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
                       secondaryChart === 'hs'
-                        ? 'bg-[#38BDF8] text-[#070D18] font-semibold'
-                        : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                        ? 'bg-[#38BDF8] text-[#0A0D12] font-semibold'
+                        : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                     }`}
                   >
                     h–s (Mollier)
@@ -566,8 +576,8 @@ export const RankineSimulator: React.FC = () => {
                     onClick={() => setSecondaryChart('pv')}
                     className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
                       secondaryChart === 'pv'
-                        ? 'bg-[#38BDF8] text-[#070D18] font-semibold'
-                        : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                        ? 'bg-[#38BDF8] text-[#0A0D12] font-semibold'
+                        : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                     }`}
                   >
                     P–v
@@ -577,8 +587,8 @@ export const RankineSimulator: React.FC = () => {
                     onClick={() => setSecondaryChart('sankey')}
                     className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
                       secondaryChart === 'sankey'
-                        ? 'bg-[#38BDF8] text-[#070D18] font-semibold'
-                        : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                        ? 'bg-[#38BDF8] text-[#0A0D12] font-semibold'
+                        : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                     }`}
                   >
                     Flujo energético
@@ -591,7 +601,7 @@ export const RankineSimulator: React.FC = () => {
                       type="checkbox"
                       checked={pvLogScale}
                       onChange={(e) => setPvLogScale(e.target.checked)}
-                      className="accent-[#2DD4BF]"
+                      className="accent-[#38BDF8]"
                     />
                     Eje p logarítmico
                   </label>
@@ -637,7 +647,7 @@ export const RankineSimulator: React.FC = () => {
                     {
                       id: 'rk-pv',
                       name: 'Estados (v, p)',
-                      color: '#2DD4BF',
+                      color: '#34D399',
                       showNodes: true,
                       points: activeData.states.map((st) => ({
                         id: st.id,
@@ -696,7 +706,7 @@ export const RankineSimulator: React.FC = () => {
           {mode === 'regenerative-4c' && activeData.matrixAudit4C && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 ft-panel p-5 space-y-3">
-                <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
+                <h4 className="font-display text-sm font-bold text-[#F4F6FA]">
                   Sistema lineal 4×4 (Eliminación Gaussiana con pivoteo parcial escalado)
                 </h4>
                 <p className="text-xs text-[#94A3B8]">
@@ -704,44 +714,44 @@ export const RankineSimulator: React.FC = () => {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="bg-[#091120] border border-[#2DD4BF]/45 rounded-xl p-3.5 space-y-1.5">
-                    <div className="font-semibold text-[#2DD4BF]">Consistencia Física IF97</div>
-                    <div className="font-mono-num text-[#F1F5F9] space-y-0.5">
+                  <div className="bg-[#0D1118] border border-[#34D399]/35 rounded-xl p-3.5 space-y-1.5">
+                    <div className="font-semibold text-[#34D399]">Consistencia Física IF97</div>
+                    <div className="font-mono-num text-[#F4F6FA] space-y-0.5">
                       <div>w_B2 = {formatCL(activeData.matrixAudit4C.physicalWB2, 4)} kJ/kg</div>
                       <div>η_th = {formatCL(activeData.matrixAudit4C.physicalEtaPct, 2)} %</div>
                       <div>ṁ_8 = {formatCL(activeData.matrixAudit4C.physicalFlows[0], 3)} kg/s</div>
                       <div>ṁ_9 = {formatCL(activeData.matrixAudit4C.physicalFlows[1], 3)} kg/s</div>
                       <div>ṁ_10 = {formatCL(activeData.matrixAudit4C.physicalFlows[2], 3)} kg/s</div>
                       <div>ṁ_11 = {formatCL(activeData.matrixAudit4C.physicalFlows[3], 3)} kg/s</div>
-                      <div className="text-[#2DD4BF]">
+                      <div className="text-[#34D399]">
                         ||Ax−b||∞ = {activeData.matrixAudit4C.physicalResidualMax.toExponential(2)}
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-[#091120] border border-[#F59E0B]/45 rounded-xl p-3.5 space-y-1.5">
-                    <div className="font-semibold text-[#F59E0B]">Referencia Previa (§11.8)</div>
-                    <div className="font-mono-num text-[#F1F5F9] space-y-0.5">
+                  <div className="bg-[#0D1118] border border-[#FBBF24]/35 rounded-xl p-3.5 space-y-1.5">
+                    <div className="font-semibold text-[#FBBF24]">Referencia Previa (§11.8)</div>
+                    <div className="font-mono-num text-[#F4F6FA] space-y-0.5">
                       <div>w_B2 = {formatCL(activeData.matrixAudit4C.lectureWB2, 4)} kJ/kg</div>
                       <div>η_th = {formatCL(activeData.matrixAudit4C.lectureEtaPct, 2)} %</div>
                       <div>ṁ_8 = {formatCL(activeData.matrixAudit4C.lectureFlows[0], 3)} kg/s</div>
                       <div>ṁ_9 = {formatCL(activeData.matrixAudit4C.lectureFlows[1], 3)} kg/s</div>
                       <div>ṁ_10 = {formatCL(activeData.matrixAudit4C.lectureFlows[2], 3)} kg/s</div>
                       <div>ṁ_11 = {formatCL(activeData.matrixAudit4C.lectureFlows[3], 3)} kg/s</div>
-                      <div className="text-[#F59E0B]">
+                      <div className="text-[#FBBF24]">
                         ||Ax−b||∞ = {activeData.matrixAudit4C.lectureResidualMax.toExponential(2)}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs text-[#F59E0B] leading-relaxed">
+                <p className="text-xs text-[#FBBF24] leading-relaxed">
                   {activeData.matrixAudit4C.discrepancyNote}
                 </p>
               </div>
 
               <div className="lg:col-span-5 ft-panel p-5 space-y-3">
-                <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
+                <h4 className="font-display text-sm font-bold text-[#F4F6FA]">
                   Rastrea 1 kg de vapor que sale de la caldera
                 </h4>
                 <p className="text-xs text-[#94A3B8]">
@@ -752,7 +762,7 @@ export const RankineSimulator: React.FC = () => {
                     {
                       label: 'Extracción y1 hacia CAC (estado 9 → 6 → 7)',
                       frac: activeData.states[8]?.massFraction ?? 0,
-                      color: '#F59E0B',
+                      color: '#FBBF24',
                     },
                     {
                       label: 'Extracción y2 hacia CAA (estado 10)',
@@ -762,17 +772,17 @@ export const RankineSimulator: React.FC = () => {
                     {
                       label: 'Flujo remanente 1 − y1 − y2 al condensador (estado 11)',
                       frac: activeData.states[10]?.massFraction ?? 0,
-                      color: '#2DD4BF',
+                      color: '#34D399',
                     },
                   ].map((branch, idx) => (
                     <div key={idx} className="space-y-1.5">
                       <div className="flex justify-between gap-2">
-                        <span className="text-[#F1F5F9]">{branch.label}</span>
+                        <span className="text-[#F4F6FA]">{branch.label}</span>
                         <span className="font-mono-num font-semibold shrink-0" style={{ color: branch.color }}>
                           {formatCL(branch.frac * 100, 2)} % ({formatCL(branch.frac, 4)} kg)
                         </span>
                       </div>
-                      <div className="h-2.5 bg-[#091120] rounded-full border border-[#1E314A] overflow-hidden">
+                      <div className="h-2 bg-[#0D1118] rounded-full border border-white/[0.08] overflow-hidden">
                         <div
                           className="h-full rounded-full"
                           style={{ width: `${Math.min(100, branch.frac * 100)}%`, backgroundColor: branch.color }}
@@ -789,18 +799,18 @@ export const RankineSimulator: React.FC = () => {
           {mode === 'cogeneration-binary' && activeData.cogenerationSummary && (
             <div className="ft-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
+                <h4 className="font-display text-sm font-bold text-[#F4F6FA]">
                   Factor de utilización de cogeneración ε_u
                 </h4>
                 <p className="text-xs text-[#94A3B8]">
                   En cogeneración se aprovecha electricidad y calor de proceso: ε_u = (Ẇ + Q̇_útil) / Q̇_comb.
                 </p>
-                <div className="font-mono-num text-2xl font-bold text-[#2DD4BF]">
+                <div className="font-mono-num text-2xl font-bold text-[#34D399]">
                   ε_u = {formatCL(activeData.cogenerationSummary.utilizationFactorPct, 2)} %
                 </div>
                 <p className="text-xs text-[#94A3B8]">
                   Distinto de η_eléctrica pura ={' '}
-                  <span className="font-mono-num text-[#F1F5F9]">
+                  <span className="font-mono-num text-[#F4F6FA]">
                     {formatCL(
                       (activeData.cogenerationSummary.electricMW /
                         activeData.cogenerationSummary.fuelMW) *
@@ -811,17 +821,17 @@ export const RankineSimulator: React.FC = () => {
                   </span>
                 </p>
               </div>
-              <div className="space-y-2 border-t md:border-t-0 md:border-l border-[#1E314A] pt-3 md:pt-0 md:pl-5">
-                <h4 className="font-display text-sm font-bold text-[#F59E0B]">
+              <div className="space-y-2 border-t md:border-t-0 md:border-l border-white/[0.08] pt-3 md:pt-0 md:pl-5">
+                <h4 className="font-display text-sm font-bold text-[#FBBF24]">
                   Ciclo binario conceptual (mercurio–agua histórico)
                 </h4>
                 <p className="text-xs text-[#CBD5E1] leading-relaxed">
                   Ejemplo energético de acople: el ciclo superior rechaza{' '}
-                  <strong className="font-mono-num text-[#F1F5F9]">
+                  <strong className="font-mono-num text-[#F4F6FA]">
                     {activeData.cogenerationSummary.binaryUpperRejectMW} MW
                   </strong>{' '}
                   (con {activeData.cogenerationSummary.binaryLossMW} MW de pérdidas térmicas) para alimentar un ciclo de vapor inferior que entrega{' '}
-                  <strong className="font-mono-num text-[#2DD4BF]">
+                  <strong className="font-mono-num text-[#34D399]">
                     {formatCL(activeData.cogenerationSummary.binaryLowerNetMW, 2)} MW
                   </strong>
                   . Solo con valor conceptual histórico: hoy el mercurio no se usa por toxicidad y se prefiere ciclo combinado gas–vapor.
@@ -832,13 +842,13 @@ export const RankineSimulator: React.FC = () => {
 
           {/* Tabla de estados */}
           <div className="ft-panel p-5 space-y-3">
-            <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <h4 className="font-display text-sm font-bold text-[#F4F6FA]">
               Tabla de estados termodinámicos IAPWS-IF97 ({activeData.states.length} estados)
             </h4>
-            <div className="overflow-x-auto border border-[#1E314A] rounded-xl bg-[#091120]">
+            <div className="overflow-x-auto border border-white/[0.08] rounded-xl bg-[#0D1118]">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#0B1322] border-b border-[#1E314A] text-[#94A3B8]">
+                  <tr className="bg-[#11161F] border-b border-white/[0.08] text-[#94A3B8]">
                     <th className="py-2 px-3 font-medium">Est.</th>
                     <th className="py-2 px-3 font-medium">Ubicación</th>
                     <th className="py-2 px-3 font-medium">p [kPa]</th>
@@ -850,16 +860,16 @@ export const RankineSimulator: React.FC = () => {
                     <th className="py-2 px-3 font-medium">Origen</th>
                   </tr>
                 </thead>
-                <tbody className="font-mono-num text-[#F1F5F9]">
+                <tbody className="font-mono-num text-[#F4F6FA] divide-y divide-white/[0.06]">
                   {activeData.states.map((st) => (
                     <tr
                       key={st.id}
                       onClick={() => setSelectedStateId(st.id)}
-                      className={`border-t border-[#1E314A]/60 cursor-pointer hover:bg-[#14223B]/60 ${
-                        inspectedState?.id === st.id ? 'bg-[#14223B]' : ''
+                      className={`cursor-pointer hover:bg-white/[0.04] ${
+                        inspectedState?.id === st.id ? 'bg-[#171E2B]' : ''
                       }`}
                     >
-                      <td className="py-2 px-3 font-semibold text-[#2DD4BF]">{st.id}</td>
+                      <td className="py-2 px-3 font-semibold text-[#38BDF8]">{st.id}</td>
                       <td className="py-2 px-3 font-sans">{st.label}</td>
                       <td className="py-2 px-3">{formatCL(st.pKPa, 1)}</td>
                       <td className="py-2 px-3">{formatCL(st.TC, 2)}</td>
@@ -894,7 +904,7 @@ const RankinePlantSVG: React.FC<{
 }> = ({ mode, states, selectedId, onSelectState }) => {
   const stateColor = (st: { TC: number; quality: number | null }) =>
     st.quality !== null && st.quality > 0 && st.quality < 1
-      ? '#2DD4BF'
+      ? '#34D399'
       : st.TC > 260
         ? '#F87171'
         : '#38BDF8';
@@ -904,47 +914,47 @@ const RankinePlantSVG: React.FC<{
       viewBox="0 0 640 230"
       role="img"
       aria-label="Esquema de central térmica Rankine"
-      className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+      className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
     >
       {/* Caldera */}
-      <rect x="65" y="42" width="125" height="62" rx="6" fill="#14223B" stroke="#F87171" strokeWidth="2" />
-      <text x="127" y="69" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">
+      <rect x="65" y="42" width="125" height="62" rx="6" fill="#171E2B" stroke="#F87171" strokeWidth="2" />
+      <text x="127" y="69" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">
         Caldera
       </text>
-      <text x="127" y="85" textAnchor="middle" fill="#F59E0B" fontSize="9.5">
+      <text x="127" y="85" textAnchor="middle" fill="#FBBF24" fontSize="9.5">
         {mode === 'reheat' ? 'Caldera + Recalentador' : 'Vapor sobrecalentado'}
       </text>
 
       {/* Turbina */}
-      <polygon points="335,54 445,38 445,108 335,92" fill="#14223B" stroke="#F59E0B" strokeWidth="2" />
-      <text x="390" y="76" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">
+      <polygon points="335,54 445,38 445,108 335,92" fill="#171E2B" stroke="#FBBF24" strokeWidth="2" />
+      <text x="390" y="76" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">
         {mode === 'reheat' ? 'TAP + TBP' : mode === 'regenerative-4c' ? 'Turbina (2 extr.)' : 'Turbina'}
       </text>
 
       {/* Condensador */}
-      <rect x="325" y="138" width="130" height="44" rx="5" fill="#0F1A2E" stroke="#38BDF8" strokeWidth="2" />
-      <text x="390" y="164" textAnchor="middle" fill="#F1F5F9" fontSize="10.5" fontWeight="600">
+      <rect x="325" y="138" width="130" height="44" rx="5" fill="#11161F" stroke="#38BDF8" strokeWidth="2" />
+      <text x="390" y="164" textAnchor="middle" fill="#F4F6FA" fontSize="10.5" fontWeight="600">
         Condensador
       </text>
 
       {/* Bomba / Tren regenerativo */}
       {mode === 'regenerative-4c' ? (
         <>
-          <rect x="150" y="138" width="70" height="44" rx="5" fill="#0F1A2E" stroke="#2DD4BF" strokeWidth="1.8" />
-          <text x="185" y="163" textAnchor="middle" fill="#2DD4BF" fontSize="10" fontWeight="600">
+          <rect x="150" y="138" width="70" height="44" rx="5" fill="#11161F" stroke="#34D399" strokeWidth="1.8" />
+          <text x="185" y="163" textAnchor="middle" fill="#34D399" fontSize="10" fontWeight="600">
             CAA + P2
           </text>
-          <rect x="60" y="138" width="65" height="44" rx="5" fill="#0F1A2E" stroke="#2DD4BF" strokeWidth="1.8" />
-          <text x="92" y="163" textAnchor="middle" fill="#2DD4BF" fontSize="10" fontWeight="600">
+          <rect x="60" y="138" width="65" height="44" rx="5" fill="#11161F" stroke="#34D399" strokeWidth="1.8" />
+          <text x="92" y="163" textAnchor="middle" fill="#34D399" fontSize="10" fontWeight="600">
             CAC
           </text>
-          <line x1="390" y1="98" x2="185" y2="138" stroke="#F59E0B" strokeWidth="1.3" strokeDasharray="3 3" />
+          <line x1="390" y1="98" x2="185" y2="138" stroke="#FBBF24" strokeWidth="1.3" strokeDasharray="3 3" />
           <line x1="365" y1="95" x2="92" y2="138" stroke="#F87171" strokeWidth="1.3" strokeDasharray="3 3" />
         </>
       ) : (
         <>
-          <circle cx="130" cy="160" r="20" fill="#14223B" stroke="#38BDF8" strokeWidth="2" />
-          <text x="130" y="164" textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="600">
+          <circle cx="130" cy="160" r="20" fill="#171E2B" stroke="#38BDF8" strokeWidth="2" />
+          <text x="130" y="164" textAnchor="middle" fill="#F4F6FA" fontSize="10" fontWeight="600">
             Bomba
           </text>
         </>
@@ -952,7 +962,7 @@ const RankinePlantSVG: React.FC<{
 
       {/* Tuberías principales */}
       <line x1="190" y1="73" x2="335" y2="73" stroke="#F87171" strokeWidth="2.5" className="ft-flow-dash" />
-      <line x1="390" y1="100" x2="390" y2="138" stroke="#2DD4BF" strokeWidth="2.2" />
+      <line x1="390" y1="100" x2="390" y2="138" stroke="#34D399" strokeWidth="2.2" />
       <line x1="325" y1="160" x2="150" y2="160" stroke="#38BDF8" strokeWidth="2" />
       <path d="M 105 138 L 105 104" stroke="#38BDF8" strokeWidth="2" fill="none" />
 
@@ -981,7 +991,7 @@ const RankinePlantSVG: React.FC<{
               cx={xPos}
               cy={yPos}
               r={active ? 11 : 9}
-              fill={active ? c : '#14223B'}
+              fill={active ? c : '#171E2B'}
               stroke={c}
               strokeWidth="2"
             />
@@ -989,7 +999,7 @@ const RankinePlantSVG: React.FC<{
               x={xPos}
               y={yPos + 3.5}
               textAnchor="middle"
-              fill={active ? '#070D18' : '#F1F5F9'}
+              fill={active ? '#0A0D12' : '#F4F6FA'}
               fontSize="9.5"
               fontWeight="700"
               className="font-mono-num"

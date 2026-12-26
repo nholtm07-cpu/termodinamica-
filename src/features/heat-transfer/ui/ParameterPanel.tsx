@@ -31,9 +31,12 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
       aria-label="Parámetros editables de entrada"
       className="ft-panel p-5 space-y-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E314A] pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
         <div>
-          <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+          <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+            Entradas SI
+          </div>
+          <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
             Controles de entrada SI / laboratorio
           </h3>
           <p className="text-xs text-[#94A3B8] mt-0.5">
@@ -46,18 +49,14 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
         <button
           type="button"
           onClick={onRestoreBook}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#38BDF8]/55 bg-[#091120] text-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#070D18] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-white/[0.12] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 hover:text-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
         >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+          <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
           Restaurar datos del libro
         </button>
       </div>
 
-      {extraControls && (
-        <div className="ft-well p-3">
-          {extraControls}
-        </div>
-      )}
+      {extraControls && <div className="ft-well p-3">{extraControls}</div>}
 
       <div className="space-y-3">
         {params.map((p) => {
@@ -73,15 +72,15 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
               key={p.id}
               className={`rounded-xl border p-3.5 space-y-2.5 transition-colors duration-200 ${
                 isModified
-                  ? 'bg-[#132038] border-[#F59E0B]/55'
-                  : 'bg-[#091120] border-[#1E314A] hover:border-[#2C4668]'
+                  ? 'bg-[#171E2B] border-[#FBBF24]/45'
+                  : 'bg-[#0D1118] border-white/[0.08] hover:border-white/[0.16]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   <label
                     htmlFor={`param-${caseId}-${p.id}`}
-                    className="text-xs font-semibold text-[#F1F5F9]"
+                    className="text-xs font-semibold text-[#F4F6FA]"
                   >
                     {p.label}
                   </label>
@@ -100,7 +99,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
                       const raw = parseFloat(e.target.value);
                       if (Number.isFinite(raw)) onChangeParam(p.id, raw);
                     }}
-                    className="w-24 px-2.5 py-1 text-right font-mono-num text-xs bg-[#0F1A2E] border border-[#1E314A] rounded-md text-[#F1F5F9] focus:border-[#38BDF8] transition-colors"
+                    className="w-24 px-2.5 py-1 text-right font-mono-num text-xs bg-[#11161F] border border-white/[0.1] rounded-md text-[#F4F6FA] focus:border-[#38BDF8] transition-colors"
                   />
                   <span className="text-[11px] font-mono-num text-[#94A3B8] min-w-[3.2rem]">
                     {p.unit}
@@ -121,7 +120,7 @@ export const ParameterPanel: React.FC<ParameterPanelProps> = ({
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
                 <span>{p.explanation}</span>
-                <span className={isModified ? 'text-[#F59E0B] font-medium font-mono-num' : 'font-mono-num'}>
+                <span className={isModified ? 'text-[#FBBF24] font-medium font-mono-num' : 'font-mono-num'}>
                   {isModified && bookVal !== undefined
                     ? `Modificado (libro: ${formatHT(bookVal, 2)} ${p.unit})`
                     : 'Dato del ejemplo'}

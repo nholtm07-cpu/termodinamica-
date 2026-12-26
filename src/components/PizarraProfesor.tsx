@@ -22,11 +22,11 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
 
   if (!steps.length) {
     return (
-      <section className="rounded-2xl border border-[#1E314A] bg-[#0F1A2E] p-5">
-        <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+      <section className="rounded-2xl border border-white/[0.08] bg-[#11161F] p-6">
+        <h3 className="font-display text-base font-semibold text-[#F4F6FA]">
           Pizarra del Profesor
         </h3>
-        <p className="mt-2 text-sm text-[#94A3B8]">
+        <p className="mt-2 text-sm text-[#A8B3C5]">
           Ajusta un parámetro dentro del dominio físico válido para generar la secuencia de cálculo paso a paso.
         </p>
       </section>
@@ -36,15 +36,15 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
   return (
     <section
       aria-label="Pizarra del Profesor"
-      className="rounded-2xl border border-[#1E314A] bg-[#0F1A2E] overflow-hidden shadow-[0_12px_32px_-16px_rgba(2,6,16,0.8)]"
+      className="rounded-2xl border border-white/[0.08] bg-[#11161F] overflow-hidden"
     >
       {/* Encabezado de instrumento docente */}
-      <div className="px-5 py-4 border-b border-[#1E314A] bg-[#0B1322] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0D1118] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium text-[#2DD4BF]">
+          <div className="text-xs font-medium text-[#38BDF8]">
             Desarrollo matemático guiado · {steps.length} etapas sincronizadas
           </div>
-          <h3 className="font-display text-base sm:text-lg font-bold text-[#F1F5F9] mt-0.5">
+          <h3 className="font-display text-base sm:text-lg font-bold text-[#F4F6FA] mt-0.5">
             Pizarra del Profesor — {title}
           </h3>
         </div>
@@ -53,7 +53,7 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#14223B] text-[#F1F5F9] hover:border-[#38BDF8] transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#11161F] text-[#F4F6FA] hover:border-[#38BDF8]/60 transition-colors whitespace-nowrap cursor-pointer"
           >
             <ListOrdered className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
             {showAll ? 'Modo paso a paso' : `Ver todo (${steps.length} pasos)`}
@@ -62,9 +62,9 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
             <button
               type="button"
               onClick={onExportJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#14223B] text-[#F1F5F9] hover:border-[#2DD4BF] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#11161F] text-[#F4F6FA] hover:border-[#38BDF8]/60 transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-[#2DD4BF]" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Exportar memoria
             </button>
           )}
@@ -73,7 +73,7 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
 
       {/* Selector de etapas + barra de progreso */}
       {!showAll && (
-        <div className="px-5 py-3 border-b border-[#1E314A] bg-[#091120] space-y-2.5">
+        <div className="px-6 py-3.5 border-b border-white/[0.08] bg-[#0A0D12] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Etapas de cálculo">
               {steps.map((st, idx) => {
@@ -85,12 +85,12 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveIndex(idx)}
-                    className={`min-w-[2.1rem] h-8 px-2.5 text-xs font-mono-num font-semibold rounded-md border transition-all cursor-pointer ${
+                    className={`min-w-[2.25rem] h-8 px-2.5 text-xs font-mono-num font-semibold rounded-lg border transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#38BDF8] text-[#070D18] border-[#38BDF8] shadow-[0_0_12px_-3px_rgba(56,189,248,0.6)]'
+                        ? 'bg-[#38BDF8] text-[#06101C] border-[#38BDF8]'
                         : idx < safeIndex
-                          ? 'bg-[#14223B] text-[#2DD4BF] border-[#2DD4BF]/30 hover:border-[#38BDF8]'
-                          : 'bg-[#0F1A2E] text-[#94A3B8] border-[#1E314A] hover:text-[#F1F5F9] hover:border-[#2C4668]'
+                          ? 'bg-[#171E2B] text-[#F4F6FA] border-white/[0.12] hover:border-[#38BDF8]/60'
+                          : 'bg-[#11161F] text-[#94A3B8] border-white/[0.07] hover:text-[#F4F6FA] hover:border-white/[0.18]'
                     }`}
                   >
                     {st.stepNumber}
@@ -99,7 +99,7 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
               })}
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-mono-num text-[#94A3B8] mr-1">
+              <span className="text-xs font-mono-num text-[#94A3B8] mr-1">
                 Paso {safeIndex + 1}/{steps.length}
               </span>
               <button
@@ -107,7 +107,7 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
                 disabled={safeIndex === 0}
                 onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
                 aria-label="Paso anterior"
-                className="p-1.5 rounded-md border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] disabled:opacity-40 hover:border-[#38BDF8] cursor-pointer disabled:cursor-not-allowed transition-colors"
+                className="p-1.5 rounded-lg border border-white/[0.09] bg-[#11161F] text-[#F4F6FA] disabled:opacity-40 hover:border-[#38BDF8]/60 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -116,15 +116,15 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
                 disabled={safeIndex === steps.length - 1}
                 onClick={() => setActiveIndex((i) => Math.min(steps.length - 1, i + 1))}
                 aria-label="Paso siguiente"
-                className="p-1.5 rounded-md border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] disabled:opacity-40 hover:border-[#38BDF8] cursor-pointer disabled:cursor-not-allowed transition-colors"
+                className="p-1.5 rounded-lg border border-white/[0.09] bg-[#11161F] text-[#F4F6FA] disabled:opacity-40 hover:border-[#38BDF8]/60 cursor-pointer disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-          <div className="h-1 w-full rounded-full bg-[#14223B] overflow-hidden">
+          <div className="h-1 w-full rounded-full bg-white/[0.07] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2DD4BF] transition-all duration-200"
+              className="h-full rounded-full bg-[#38BDF8] transition-all duration-200"
               style={{ width: `${((safeIndex + 1) / steps.length) * 100}%` }}
             />
           </div>
@@ -132,26 +132,28 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
       )}
 
       {/* Desarrollo del paso */}
-      <div className="p-5 sm:p-6 space-y-6">
+      <div className="p-6 space-y-6">
         {(showAll ? steps : [current]).map((step) => (
           <article
             key={step.id}
-            className="border-b border-[#1E314A] last:border-b-0 pb-6 last:pb-0 space-y-4"
+            className="border-b border-white/[0.08] last:border-b-0 pb-6 last:pb-0 space-y-4"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h4 className="font-display text-sm sm:text-base font-bold text-[#F1F5F9]">
-                <span className="font-mono-num text-[#38BDF8] mr-1.5">0{step.stepNumber}.</span>
+              <h4 className="font-display text-sm sm:text-base font-bold text-[#F4F6FA]">
+                <span className="font-mono-num text-[#38BDF8] mr-2">
+                  {String(step.stepNumber).padStart(2, '0')}.
+                </span>
                 {step.title}
               </h4>
-              <span className="font-mono-num text-sm sm:text-base font-bold text-[#2DD4BF]">
+              <span className="font-mono-num text-sm sm:text-base font-bold text-[#38BDF8]">
                 {step.resultValue}{' '}
                 <span className="text-xs text-[#94A3B8] font-normal">{step.unit}</span>
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">{step.purpose}</p>
+            <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-prose">{step.purpose}</p>
 
-            <div className="rounded-xl border border-[#1E314A] bg-[#070D18] px-4 py-3 text-[#F1F5F9]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0A0D12] px-4 py-3 text-[#F4F6FA]">
               <MathBlock latex={step.equationLatex} display />
             </div>
 
@@ -160,12 +162,12 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
                 {step.substitutions.map((sub, idx) => (
                   <div
                     key={`${step.id}-sub-${idx}`}
-                    className="rounded-lg border border-[#1E314A] bg-[#0B1322] px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                    className="rounded-lg border border-white/[0.07] bg-[#0D1118] px-3.5 py-2 flex items-center justify-between gap-2 text-xs"
                   >
                     <span className="text-[#94A3B8]">
                       <MathBlock latex={sub.symbol} />
                     </span>
-                    <span className="font-mono-num text-[#F1F5F9] font-semibold">
+                    <span className="font-mono-num text-[#F4F6FA] font-semibold">
                       {sub.value}{' '}
                       <span className="text-[#94A3B8] font-normal">{sub.unit}</span>
                     </span>
@@ -174,20 +176,22 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div className="rounded-xl border border-[#2DD4BF]/20 bg-[#0A1924] p-3.5">
-                <div className="text-[11px] font-semibold text-[#2DD4BF] mb-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 text-xs sm:text-sm">
+              <div className="space-y-1">
+                <div className="text-xs font-semibold text-[#34D399]">
                   Interpretación física
                 </div>
-                <p className="text-[#CBD5E1] leading-relaxed text-xs">{step.interpretation}</p>
+                <p className="text-[#CBD5E1] leading-relaxed text-xs sm:text-[13px]">
+                  {step.interpretation}
+                </p>
               </div>
 
               {step.assumptions.length > 0 && (
-                <div className="rounded-xl border border-[#1E314A] bg-[#0B1322] p-3.5">
-                  <div className="text-[11px] font-semibold text-[#94A3B8] mb-1">
+                <div className="space-y-1 md:border-l md:border-white/[0.08] md:pl-4">
+                  <div className="text-xs font-semibold text-[#94A3B8]">
                     Supuestos aplicados
                   </div>
-                  <p className="text-[#CBD5E1] leading-relaxed text-xs">
+                  <p className="text-[#A8B3C5] leading-relaxed text-xs sm:text-[13px]">
                     {step.assumptions.join(' · ')}
                   </p>
                 </div>
@@ -197,7 +201,7 @@ export const PizarraProfesor: React.FC<PizarraProfesorProps> = ({
             {step.warning && (
               <div
                 role="alert"
-                className="rounded-xl border border-[#F87171]/40 bg-[#1F1219] px-4 py-2.5 text-xs text-[#FCA5A5]"
+                className="rounded-xl border border-[#F87171]/35 bg-[#181216] px-4 py-2.5 text-xs text-[#FCA5A5]"
               >
                 ▲ Advertencia física: {step.warning}
               </div>

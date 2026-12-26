@@ -1,91 +1,161 @@
-import React from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, Search, X } from 'lucide-react';
+import { INVENTORY_TOTALS, type CategoryId, type CourseId } from '../data/site-content';
 
-export type MainSection = 'home' | 'mec120' | 'catedra' | 'simulators' | 'certamen' | 'heat-transfer';
+export type NavSectionId =
+  | 'home'
+  | 'mec110'
+  | 'mec120'
+  | 'heat'
+  | 'simulators'
+  | 'exams';
 
 interface TopBarProps {
-  activeSection: MainSection;
-  onNavigate: (section: MainSection) => void;
-  onStartFromZero: () => void;
-  mobileMenuOpen: boolean;
-  onToggleMobileMenu: () => void;
+  activeNav: NavSectionId;
+  completedCount: number;
+  onGoHome: () => void;
+  onOpenCourse: (courseId: CourseId) => void;
+  onOpenGallerySection: (category: CategoryId) => void;
+  onOpenSearch: () => void;
 }
 
-const NAV_ITEMS: Array<{ id: MainSection; label: string }> = [
+const NAV_ITEMS: Array<{ id: NavSectionId; label: string }> = [
   { id: 'home', label: 'Inicio' },
-  { id: 'mec120', label: 'MEC120 Fluidos' },
-  { id: 'catedra', label: 'MEC110 Termo' },
-  { id: 'heat-transfer', label: 'Transferencia Calor' },
-  { id: 'certamen', label: 'Certámenes' },
+  { id: 'mec110', label: 'Termodinámica' },
+  { id: 'mec120', label: 'Fluidos' },
+  { id: 'heat', label: 'Calor' },
+  { id: 'simulators', label: 'Simuladores' },
+  { id: 'exams', label: 'Certámenes' },
 ];
 
 export const TopBar: React.FC<TopBarProps> = ({
-  activeSection,
-  onNavigate,
-  onStartFromZero,
-  mobileMenuOpen,
-  onToggleMobileMenu,
+  activeNav,
+  completedCount,
+  onGoHome,
+  onOpenCourse,
+  onOpenGallerySection,
+  onOpenSearch,
 }) => {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const handleNavClick = (id: NavSectionId) => {
+    setMobileNavOpen(false);
+    if (id === 'home') onGoHome();
+    else if (id === 'mec110' || id === 'mec120' || id === 'heat') onOpenCourse(id);
+    else if (id === 'simulators') onOpenGallerySection('simulators');
+    else if (id === 'exams') onOpenGallerySection('exams');
+  };
+
   return (
-    <header className="sticky top-0 z-40 h-14 bg-[#070D18]/90 backdrop-blur-md border-b border-[#1E314A] px-4 lg:px-6 flex items-center justify-between gap-8">
-      {/* Zona 1: Marca en una sola línea (sin chips ni subtítulos adjuntos) */}
-      <div className="flex items-center gap-3 shrink-0">
+    <header className="sticky top-0 z-40 bg-[#070A10]/80 backdrop-blur-xl border-b border-white/[0.09]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+        {/* Zona 1: Logotipo limpio en una línea */}
         <button
           type="button"
-          onClick={onToggleMobileMenu}
-          aria-label={mobileMenuOpen ? 'Cerrar navegación lateral' : 'Abrir navegación lateral'}
-          aria-expanded={mobileMenuOpen}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8]/60 transition-colors cursor-pointer"
+          onClick={() => handleNavClick('home')}
+          className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer group"
         >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <span className="w-7 h-7 rounded-lg bg-[#38BDF8] text-[#05101D] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+            FT
+          </span>
+          <span className="font-display text-base font-bold text-[#F5F7FB] tracking-tight group-hover:text-[#38BDF8] transition-colors duration-150">
+            FluidoTermo Lab
+          </span>
         </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-          className="font-display text-base sm:text-lg font-bold tracking-tight text-[#F1F5F9] whitespace-nowrap shrink-0 hover:text-[#38BDF8] transition-colors cursor-pointer"
+
+        {/* Zona 2: Enlaces web claros con indicador activo elegante */}
+        <nav
+          aria-label="Navegación principal"
+          className="hidden lg:flex items-center gap-6 xl:gap-7"
         >
-          FluidoTermo Lab
-        </button>
+          {NAV_ITEMS.map((item) => {
+            const active = activeNav === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                  active ? 'text-[#F5F7FB]' : 'text-[#9BA8BC] hover:text-[#F5F7FB]'
+                }`}
+              >
+                <span>{item.label}</span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-[#38BDF8] rounded-full"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Zona 3: Buscador Spotlight + progreso discreto + botón móvil */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="Buscar en los 49 recursos (Ctrl+K)"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/[0.12] bg-[#101622]/90 hover:border-[#38BDF8]/60 hover:bg-[#161F30] text-sm text-[#D4DCE8] hover:text-[#F5F7FB] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Search className="w-4 h-4 text-[#38BDF8] shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Buscar</span>
+            <kbd className="hidden md:inline-block font-mono-num text-[11px] text-[#9BA8BC] px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08]">
+              ⌘K
+            </kbd>
+          </button>
+
+          <span
+            title={`Progreso local guardado: ${completedCount} de ${INVENTORY_TOTALS.total} recursos`}
+            className="inline-flex items-center font-mono-num text-xs font-semibold text-[#D4DCE8] px-2.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] whitespace-nowrap shrink-0"
+          >
+            {completedCount}/{INVENTORY_TOTALS.total}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen((o) => !o)}
+            aria-label={mobileNavOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-expanded={mobileNavOpen}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/[0.14] bg-[#101622] text-[#F5F7FB] hover:border-[#38BDF8]/60 transition-colors duration-150 cursor-pointer shrink-0"
+          >
+            {mobileNavOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Zona 2: 5 enlaces limpios de una sola línea */}
-      <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-6">
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                isActive
-                  ? 'text-[#38BDF8]'
-                  : 'text-[#94A3B8] hover:text-[#F1F5F9]'
-              }`}
-            >
-              {item.label}
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-[1px] h-0.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2DD4BF]"
-                />
-              )}
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Zona 3: 1 acción principal */}
-      <div className="flex items-center shrink-0">
-        <button
-          type="button"
-          onClick={onStartFromZero}
-          className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#38BDF8] text-[#070D18] hover:bg-[#60CEFA] shadow-[0_0_20px_-6px_rgba(56,189,248,0.6)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+      {/* Menú móvil desplegable limpio */}
+      {mobileNavOpen && (
+        <nav
+          aria-label="Navegación móvil"
+          className="lg:hidden border-t border-white/[0.09] bg-[#0B1018] px-4 py-3 space-y-1"
         >
-          Ruta Desde Cero
-        </button>
-      </div>
+          {NAV_ITEMS.map((item) => {
+            const active = activeNav === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer ${
+                  active
+                    ? 'bg-[#162436] text-[#38BDF8] font-semibold'
+                    : 'text-[#D4DCE8] hover:bg-white/[0.05] hover:text-[#F5F7FB]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 };

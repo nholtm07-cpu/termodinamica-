@@ -146,7 +146,7 @@ export const BraytonSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       <ModuleHero
-        eyebrow="Simulador 3 · MEC110_8 · Modelo Aire-Estándar"
+        eyebrow="Simulador 03 · MEC110_8 · Modelo Aire-Estándar"
         title="Planta de Turbina de Gas Brayton y Compresión Multietapa"
         subtitle="Evalúa r_p*, irreversibilidades independientes η_c y η_t, regeneración con guardia T4 > T2 y topología completa de 10 estados."
         accent="cyan"
@@ -155,7 +155,7 @@ export const BraytonSimulator: React.FC = () => {
             <button
               type="button"
               onClick={restoreLectureDefaults}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Restaurar valores de cátedra
@@ -164,9 +164,9 @@ export const BraytonSimulator: React.FC = () => {
               type="button"
               disabled={!activeData}
               onClick={exportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#2DD4BF] hover:border-[#2DD4BF] disabled:opacity-40 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 disabled:opacity-40 cursor-pointer whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Exportar estados CSV
             </button>
           </div>
@@ -186,8 +186,8 @@ export const BraytonSimulator: React.FC = () => {
               onClick={() => setMode(opt.id)}
               className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#14223B] border-[#38BDF8]/80 text-[#F1F5F9]'
-                  : 'bg-[#0F1A2E] border-[#1E314A] text-[#94A3B8] hover:border-[#2C4668] hover:text-[#F1F5F9]'
+                  ? 'bg-[#171E2B] border-[#38BDF8]/60 text-[#F4F6FA]'
+                  : 'bg-[#11161F] border-white/[0.08] text-[#94A3B8] hover:border-white/[0.16] hover:text-[#F4F6FA]'
               }`}
             >
               <div className="font-display text-sm font-semibold">{opt.label}</div>
@@ -202,35 +202,35 @@ export const BraytonSimulator: React.FC = () => {
         <button
           type="button"
           onClick={restoreLectureDefaults}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           Cátedra ideal (100→480 kPa, 880 °C)
         </button>
         <button
           type="button"
           onClick={() => loadPreset('real-80')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           Real η_c=η_t=80 %
         </button>
         <button
           type="button"
           onClick={() => loadPreset('opt-rp')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           Óptimo r_p* (T1=473 K, T3=1700 K)
         </button>
         <button
           type="button"
           onClick={() => loadPreset('full-10')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           Planta 10 estados (1 MPa)
         </button>
         <button
           type="button"
           onClick={() => loadPreset('two-stage')}
-          className="px-3 py-1.5 rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
+          className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#0D1118] text-[#CBD5E1] hover:border-[#38BDF8]/60 hover:text-[#F4F6FA] cursor-pointer transition-colors"
         >
           Compresión 2 etapas (100→900 kPa)
         </button>
@@ -245,10 +245,15 @@ export const BraytonSimulator: React.FC = () => {
 
       {/* Cuerpo principal: controles a la izquierda + esquema e indicadores */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-4 ft-panel p-5 space-y-3.5">
-          <h3 className="font-display text-sm font-bold text-[#F1F5F9] border-b border-[#1E314A] pb-2.5">
-            Parámetros de operación
-          </h3>
+        <div className="xl:col-span-4 ft-panel p-5 space-y-3.5 xl:sticky xl:top-20">
+          <div className="border-b border-white/[0.08] pb-2.5">
+            <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+              01 · Parámetros de entrada
+            </div>
+            <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+              Condiciones de operación
+            </h3>
+          </div>
 
           <InstrumentSlider id="br-p1" label="Presión admisión p1" value={p1KPa} min={50} max={200} step={5} unit="kPa" defaultValue={100} onChange={setP1KPa} />
           <InstrumentSlider id="br-p2" label="Presión alta p2" value={p2KPa} min={200} max={2500} step={10} unit="kPa" defaultValue={480} onChange={setP2KPa} />
@@ -294,8 +299,8 @@ export const BraytonSimulator: React.FC = () => {
             />
           )}
           {(mode === 'two-stage-compression' || mode === 'intercooling-reheat-regen') && (
-            <div className="space-y-2.5 pt-2 border-t border-[#1E314A]">
-              <label className="flex items-center gap-2 text-xs text-[#F1F5F9] cursor-pointer">
+            <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
+              <label className="flex items-center gap-2 text-xs text-[#F4F6FA] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={useOptPi}
@@ -326,7 +331,7 @@ export const BraytonSimulator: React.FC = () => {
           {!result.ok ? (
             <div
               role="alert"
-              className="bg-[#1D1219] border border-[#F87171]/60 rounded-xl p-5 text-sm text-[#F87171] space-y-1.5"
+              className="bg-[#F87171]/[0.08] border border-[#F87171]/45 rounded-xl p-5 text-sm text-[#F87171] space-y-1.5"
             >
               <div className="font-semibold">{result.error.message}</div>
               <p className="text-xs text-[#CBD5E1]">{result.error.physicalExplanation}</p>
@@ -375,15 +380,20 @@ export const BraytonSimulator: React.FC = () => {
               {/* Esquema interactivo cutaway SVG */}
               <div className="ft-panel p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
-                    Esquema de planta e inspección de estados
-                  </h3>
+                  <div>
+                    <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#94A3B8]">
+                      02 · Visualización de planta
+                    </div>
+                    <h3 className="font-display text-sm font-bold text-[#F4F6FA]">
+                      Esquema de planta e inspección de estados
+                    </h3>
+                  </div>
                   <div className="flex items-center gap-3 text-[11px] text-[#94A3B8]">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]" aria-hidden="true" /> Baja T
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-sm bg-[#F59E0B]" aria-hidden="true" /> Media T
+                      <span className="w-2.5 h-2.5 rounded-sm bg-[#FBBF24]" aria-hidden="true" /> Media T
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm bg-[#F87171]" aria-hidden="true" /> Alta T (combustión)
@@ -405,9 +415,9 @@ export const BraytonSimulator: React.FC = () => {
                       <span className="font-mono-num font-bold text-[#38BDF8]">
                         Estado {inspectedState.id}
                       </span>{' '}
-                      <span className="text-[#F1F5F9] font-medium">· {inspectedState.label}</span>
+                      <span className="text-[#F4F6FA] font-medium">· {inspectedState.label}</span>
                     </div>
-                    <div className="font-mono-num text-[#2DD4BF] flex flex-wrap gap-4">
+                    <div className="font-mono-num text-[#CBD5E1] flex flex-wrap gap-4">
                       <span>p = {formatCL(inspectedState.pKPa, 1)} kPa</span>
                       <span>T = {formatCL(inspectedState.TC, 1)} °C ({formatCL(inspectedState.TK, 1)} K)</span>
                       <span>v = {formatCL(inspectedState.vM3kg, 4)} m³/kg</span>
@@ -447,7 +457,7 @@ export const BraytonSimulator: React.FC = () => {
                   {
                     id: 'br-real',
                     name: 'Ciclo activo (real)',
-                    color: '#F59E0B',
+                    color: '#FBBF24',
                     showNodes: false,
                     points: activeData.tsCurve
                       .filter((p) => p.branch === 'real')
@@ -456,7 +466,7 @@ export const BraytonSimulator: React.FC = () => {
                   {
                     id: 'br-nodes',
                     name: 'Estados numerados',
-                    color: '#2DD4BF',
+                    color: '#34D399',
                     showNodes: true,
                     points: activeData.states.map((st) => ({
                       id: st.id,
@@ -479,7 +489,7 @@ export const BraytonSimulator: React.FC = () => {
                 verticalMarkerX={{
                   x: activeData.piOptKPa,
                   label: `p_i* = ${formatCL(activeData.piOptKPa, 0)} kPa`,
-                  color: '#2DD4BF',
+                  color: '#34D399',
                 }}
                 series={[
                   {
@@ -508,7 +518,7 @@ export const BraytonSimulator: React.FC = () => {
                 {
                   id: 'pv-real',
                   name: 'Trayectoria activa',
-                  color: '#2DD4BF',
+                  color: '#38BDF8',
                   showNodes: false,
                   points: activeData.pvCurve
                     .filter((p) => p.branch === 'real')
@@ -517,7 +527,7 @@ export const BraytonSimulator: React.FC = () => {
                 {
                   id: 'pv-pts',
                   name: 'Estados del ciclo',
-                  color: '#F59E0B',
+                  color: '#FBBF24',
                   showNodes: true,
                   points: activeData.states.map((st) => ({
                     id: st.id,
@@ -550,7 +560,7 @@ export const BraytonSimulator: React.FC = () => {
                     {
                       id: 'rp-wnet',
                       name: 'w_neto(r_p) [kJ/kg]',
-                      color: '#2DD4BF',
+                      color: '#34D399',
                       showNodes: false,
                       points: activeData.rpSweep.map((p) => ({
                         x: p.rp,
@@ -564,17 +574,17 @@ export const BraytonSimulator: React.FC = () => {
 
               <div className="lg:col-span-6 ft-panel p-5 flex flex-col gap-3">
                 <div>
-                  <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
+                  <h4 className="font-display text-sm font-bold text-[#F4F6FA]">
                     Sensibilidad dinámica a eficiencias isentrópicas (η_c = η_t)
                   </h4>
                   <p className="text-xs text-[#94A3B8] mt-0.5 font-mono-num">
                     p1={formatCL(p1KPa, 0)} kPa, p2={formatCL(p2KPa, 0)} kPa, T1={formatCL(T1C, 0)} °C, T3={formatCL(T3C, 0)} °C
                   </p>
                 </div>
-                <div className="overflow-x-auto border border-[#1E314A] rounded-xl bg-[#091120]">
+                <div className="overflow-x-auto border border-white/[0.08] rounded-xl bg-[#0D1118]">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-[#0B1322] border-b border-[#1E314A] text-[#94A3B8]">
+                      <tr className="bg-[#11161F] border-b border-white/[0.08] text-[#94A3B8]">
                         <th className="py-2 px-3 font-medium">η_c = η_t</th>
                         <th className="py-2 px-3 font-medium">w_c [kJ/kg]</th>
                         <th className="py-2 px-3 font-medium">w_t [kJ/kg]</th>
@@ -583,13 +593,13 @@ export const BraytonSimulator: React.FC = () => {
                         <th className="py-2 px-3 font-medium">bwr [%]</th>
                       </tr>
                     </thead>
-                    <tbody className="font-mono-num text-[#F1F5F9]">
+                    <tbody className="font-mono-num text-[#F4F6FA] divide-y divide-white/[0.06]">
                       {activeData.sensitivityTable.map((row) => {
                         const negative = row.wNetKJkg <= 0;
                         return (
                           <tr
                             key={row.etaPct}
-                            className={`border-t border-[#1E314A]/60 ${negative ? 'text-[#F87171]' : ''}`}
+                            className={negative ? 'text-[#F87171]' : ''}
                           >
                             <td className="py-2 px-3 font-semibold">{row.etaPct} %</td>
                             <td className="py-2 px-3">{formatCL(row.wcKJkg, 1)}</td>
@@ -609,13 +619,13 @@ export const BraytonSimulator: React.FC = () => {
 
           {/* Tabla completa de estados */}
           <div className="ft-panel p-5 space-y-3">
-            <h4 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <h4 className="font-display text-sm font-bold text-[#F4F6FA]">
               Tabla de estados termodinámicos ({activeData.states.length} estados)
             </h4>
-            <div className="overflow-x-auto border border-[#1E314A] rounded-xl bg-[#091120]">
+            <div className="overflow-x-auto border border-white/[0.08] rounded-xl bg-[#0D1118]">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#0B1322] border-b border-[#1E314A] text-[#94A3B8]">
+                  <tr className="bg-[#11161F] border-b border-white/[0.08] text-[#94A3B8]">
                     <th className="py-2 px-3 font-medium">Estado</th>
                     <th className="py-2 px-3 font-medium">Descripción</th>
                     <th className="py-2 px-3 font-medium">p [kPa]</th>
@@ -626,13 +636,13 @@ export const BraytonSimulator: React.FC = () => {
                     <th className="py-2 px-3 font-medium">s−s1 [kJ/(kg·K)]</th>
                   </tr>
                 </thead>
-                <tbody className="font-mono-num text-[#F1F5F9]">
+                <tbody className="font-mono-num text-[#F4F6FA] divide-y divide-white/[0.06]">
                   {activeData.states.map((st) => (
                     <tr
                       key={st.id}
                       onClick={() => setSelectedStateId(st.id)}
-                      className={`border-t border-[#1E314A]/60 cursor-pointer hover:bg-[#14223B]/60 ${
-                        inspectedState?.id === st.id ? 'bg-[#14223B]' : ''
+                      className={`cursor-pointer hover:bg-white/[0.04] ${
+                        inspectedState?.id === st.id ? 'bg-[#171E2B]' : ''
                       }`}
                     >
                       <td className="py-2 px-3 font-semibold text-[#38BDF8]">{st.id}</td>
@@ -666,38 +676,38 @@ const BraytonPlantSVG: React.FC<{
   onSelectState: (id: string) => void;
 }> = ({ mode, states, regenUseful, selectedId, onSelectState }) => {
   const tempColor = (TC: number) =>
-    TC > 600 ? '#F87171' : TC > 240 ? '#F59E0B' : '#38BDF8';
+    TC > 600 ? '#F87171' : TC > 240 ? '#FBBF24' : '#38BDF8';
 
   return (
     <svg
       viewBox="0 0 640 230"
       role="img"
       aria-label="Esquema esquemático de turbina de gas Brayton"
-      className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
+      className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
     >
       <line x1="90" y1="120" x2="550" y2="120" stroke="#475569" strokeWidth="4" />
 
       {mode === 'two-stage-compression' ? (
         <>
-          <polygon points="105,90 175,100 175,140 105,150" fill="#14223B" stroke="#38BDF8" strokeWidth="2" />
-          <text x="140" y="124" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">C1</text>
+          <polygon points="105,90 175,100 175,140 105,150" fill="#171E2B" stroke="#38BDF8" strokeWidth="2" />
+          <text x="140" y="124" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">C1</text>
 
-          <rect x="240" y="92" width="120" height="56" rx="6" fill="#0F1A2E" stroke="#2DD4BF" strokeWidth="2" />
-          <text x="300" y="117" textAnchor="middle" fill="#2DD4BF" fontSize="11" fontWeight="600">Interenfriador</text>
+          <rect x="240" y="92" width="120" height="56" rx="6" fill="#11161F" stroke="#34D399" strokeWidth="2" />
+          <text x="300" y="117" textAnchor="middle" fill="#34D399" fontSize="11" fontWeight="600">Interenfriador</text>
           <text x="300" y="133" textAnchor="middle" fill="#94A3B8" fontSize="9">Enfriamiento isobárico p_i</text>
 
-          <polygon points="425,95 495,105 495,135 425,145" fill="#14223B" stroke="#38BDF8" strokeWidth="2" />
-          <text x="460" y="124" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">C2</text>
+          <polygon points="425,95 495,105 495,135 425,145" fill="#171E2B" stroke="#38BDF8" strokeWidth="2" />
+          <text x="460" y="124" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">C2</text>
 
           <line x1="55" y1="120" x2="105" y2="120" stroke="#38BDF8" strokeWidth="2" />
-          <line x1="175" y1="120" x2="240" y2="120" stroke="#F59E0B" strokeWidth="2" />
+          <line x1="175" y1="120" x2="240" y2="120" stroke="#FBBF24" strokeWidth="2" />
           <line x1="360" y1="120" x2="425" y2="120" stroke="#38BDF8" strokeWidth="2" />
-          <line x1="495" y1="120" x2="585" y2="120" stroke="#F59E0B" strokeWidth="2" />
+          <line x1="495" y1="120" x2="585" y2="120" stroke="#FBBF24" strokeWidth="2" />
         </>
       ) : (
         <>
-          <polygon points="110,90 190,100 190,140 110,150" fill="#14223B" stroke="#38BDF8" strokeWidth="2" />
-          <text x="150" y="124" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">
+          <polygon points="110,90 190,100 190,140 110,150" fill="#171E2B" stroke="#38BDF8" strokeWidth="2" />
+          <text x="150" y="124" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">
             {mode === 'intercooling-reheat-regen' ? 'C1 + IC + C2' : 'Compresor'}
           </text>
 
@@ -709,37 +719,37 @@ const BraytonPlantSVG: React.FC<{
                 width="105"
                 height="42"
                 rx="4"
-                fill="#0F1A2E"
-                stroke={regenUseful ? '#2DD4BF' : '#F87171'}
+                fill="#11161F"
+                stroke={regenUseful ? '#34D399' : '#F87171'}
                 strokeWidth="1.8"
                 strokeDasharray={regenUseful ? undefined : '4 3'}
               />
-              <text x="282" y="61" textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="600">
+              <text x="282" y="61" textAnchor="middle" fill="#F4F6FA" fontSize="10" fontWeight="600">
                 Regenerador
               </text>
-              <text x="282" y="75" textAnchor="middle" fill={regenUseful ? '#2DD4BF' : '#F87171'} fontSize="9">
+              <text x="282" y="75" textAnchor="middle" fill={regenUseful ? '#34D399' : '#F87171'} fontSize="9">
                 {regenUseful ? 'Recuperación útil' : 'Desactivado (T4<=T2)'}
               </text>
             </g>
           )}
 
-          <rect x="355" y="40" width="110" height="44" rx="6" fill="#14223B" stroke="#F87171" strokeWidth="2" />
-          <text x="410" y="60" textAnchor="middle" fill="#F1F5F9" fontSize="10" fontWeight="600">
+          <rect x="355" y="40" width="110" height="44" rx="6" fill="#171E2B" stroke="#F87171" strokeWidth="2" />
+          <text x="410" y="60" textAnchor="middle" fill="#F4F6FA" fontSize="10" fontWeight="600">
             Combustión
           </text>
-          <text x="410" y="74" textAnchor="middle" fill="#F59E0B" fontSize="9">
+          <text x="410" y="74" textAnchor="middle" fill="#FBBF24" fontSize="9">
             Q_in isobárico
           </text>
 
-          <polygon points="480,100 560,90 560,150 480,140" fill="#14223B" stroke="#F59E0B" strokeWidth="2" />
-          <text x="520" y="124" textAnchor="middle" fill="#F1F5F9" fontSize="11" fontWeight="600">
+          <polygon points="480,100 560,90 560,150 480,140" fill="#171E2B" stroke="#FBBF24" strokeWidth="2" />
+          <text x="520" y="124" textAnchor="middle" fill="#F4F6FA" fontSize="11" fontWeight="600">
             {mode === 'intercooling-reheat-regen' ? 'T1 + RH + T2' : 'Turbina'}
           </text>
 
           <path d="M 60 120 L 110 120" stroke="#38BDF8" strokeWidth="2" fill="none" />
-          <path d="M 150 94 L 150 62 L 355 62" stroke="#F59E0B" strokeWidth="2" fill="none" />
+          <path d="M 150 94 L 150 62 L 355 62" stroke="#FBBF24" strokeWidth="2" fill="none" />
           <path d="M 465 62 L 520 62 L 520 94" stroke="#F87171" strokeWidth="2.5" fill="none" />
-          <path d="M 520 146 L 520 185 L 95 185 L 95 120" stroke="#2DD4BF" strokeWidth="1.8" strokeDasharray="4 3" fill="none" />
+          <path d="M 520 146 L 520 185 L 95 185 L 95 120" stroke="#34D399" strokeWidth="1.8" strokeDasharray="4 3" fill="none" />
         </>
       )}
 
@@ -766,7 +776,7 @@ const BraytonPlantSVG: React.FC<{
               cx={xPos}
               cy={yPos}
               r={active ? 11 : 9}
-              fill={active ? tempColor(st.TC) : '#14223B'}
+              fill={active ? tempColor(st.TC) : '#171E2B'}
               stroke={tempColor(st.TC)}
               strokeWidth="2"
             />
@@ -774,7 +784,7 @@ const BraytonPlantSVG: React.FC<{
               x={xPos}
               y={yPos + 3.5}
               textAnchor="middle"
-              fill={active ? '#070D18' : '#F1F5F9'}
+              fill={active ? '#0A0D12' : '#F4F6FA'}
               fontSize="9.5"
               fontWeight="700"
               className="font-mono-num"

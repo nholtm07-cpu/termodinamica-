@@ -95,11 +95,11 @@ export const HeatLabPage: React.FC<HeatLabPageProps> = ({
               onClick={() => onSelectCase(lab.id)}
               className={`text-left px-3.5 py-3 rounded-xl border transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#14223B] border-[#2DD4BF]/80 text-[#F1F5F9]'
-                  : 'bg-[#0F1A2E] border-[#1E314A] text-[#94A3B8] hover:border-[#2C4668] hover:text-[#F1F5F9]'
+                  ? 'bg-[#171E2B] border-[#38BDF8]/60 text-[#F4F6FA]'
+                  : 'bg-[#11161F] border-white/[0.08] text-[#94A3B8] hover:border-white/[0.16] hover:text-[#F4F6FA]'
               }`}
             >
-              <div className="font-mono-num text-[11px] font-bold text-[#2DD4BF]">
+              <div className={`font-mono-num text-[11px] font-bold ${active ? 'text-[#38BDF8]' : 'text-[#64748B]'}`}>
                 {lab.labCode} · {lab.id}
               </div>
               <div className="text-xs font-semibold mt-0.5">{lab.label}</div>
@@ -111,10 +111,10 @@ export const HeatLabPage: React.FC<HeatLabPageProps> = ({
       {/* Encabezado del laboratorio activo */}
       <div className="ft-panel p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-xs text-[#F59E0B] font-medium">
+          <div className="text-xs text-[#38BDF8] font-mono-num font-medium">
             Simulador paramétrico sincronizado · {def.source.exampleId} ({def.source.printedPages})
           </div>
-          <h2 className="font-display text-lg font-bold text-[#F1F5F9] mt-0.5">{def.title}</h2>
+          <h2 className="font-display text-lg font-bold text-[#F4F6FA] mt-0.5">{def.title}</h2>
         </div>
         <div className="text-xs text-[#94A3B8] font-mono-num">
           {evaluation.isModifiedFromBook
@@ -123,9 +123,49 @@ export const HeatLabPage: React.FC<HeatLabPageProps> = ({
         </div>
       </div>
 
-      {/* Layout escritorio: esquema a la izquierda, inputs a la derecha */}
+      {/* Layout escritorio estándar en 2 columnas: Izquierda = Parámetros de entrada, Derecha = Resultados y gráficos en tiempo real */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-5 space-y-2">
+          <div className="text-xs font-mono-num font-semibold uppercase tracking-wider text-[#38BDF8] px-1">
+            Parámetros de entrada
+          </div>
+          <ParameterPanel
+            caseId={activeCaseId}
+            inputs={inputs}
+            modifiedFields={evaluation.modifiedFields}
+            onChangeParam={onChangeParam}
+            onRestoreBook={onRestoreBook}
+            extraControls={
+              activeCaseId === 'TC-C05' ? (
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[#F4F6FA]">Configuración del equipo:</span>
+                  <div className="flex gap-1">
+                    {(['counterflow', 'parallel'] as HeatExchangerFlowMode[]).map((fm) => (
+                      <button
+                        key={fm}
+                        type="button"
+                        onClick={() => onChangeFlowMode(fm)}
+                        className={`px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer transition-colors duration-150 ${
+                          flowMode === fm
+                            ? 'bg-[#38BDF8] text-[#06101C] border-[#38BDF8] font-semibold'
+                            : 'bg-[#121822] text-[#A8B3C5] border-white/[0.14] hover:text-[#F4F6FA]'
+                        }`}
+                      >
+                        {fm === 'counterflow' ? 'Contraflujo' : 'Flujo paralelo'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : undefined
+            }
+          />
+        </div>
+
         <div className="lg:col-span-7 space-y-4">
+          <div className="text-xs font-mono-num font-semibold uppercase tracking-wider text-[#38BDF8] px-1">
+            Resultados y gráficos en tiempo real
+          </div>
+
           <TechnicalDiagram
             evaluation={evaluation}
             playbackTimeSec={playbackTimeSec}
@@ -144,44 +184,11 @@ export const HeatLabPage: React.FC<HeatLabPageProps> = ({
                   value={m.value}
                   unit={m.unit}
                   baseline={m.bookReference}
-                  tone="teal"
+                  tone={evaluation.status === 'invalid' ? 'crimson' : 'cyan'}
                 />
               ))}
             </div>
           )}
-        </div>
-
-        <div className="lg:col-span-5">
-          <ParameterPanel
-            caseId={activeCaseId}
-            inputs={inputs}
-            modifiedFields={evaluation.modifiedFields}
-            onChangeParam={onChangeParam}
-            onRestoreBook={onRestoreBook}
-            extraControls={
-              activeCaseId === 'TC-C05' ? (
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#F1F5F9]">Configuración del equipo:</span>
-                  <div className="flex gap-1">
-                    {(['counterflow', 'parallel'] as HeatExchangerFlowMode[]).map((fm) => (
-                      <button
-                        key={fm}
-                        type="button"
-                        onClick={() => onChangeFlowMode(fm)}
-                        className={`px-2.5 py-1 rounded-md text-xs font-medium border cursor-pointer ${
-                          flowMode === fm
-                            ? 'bg-[#38BDF8] text-[#070D18] border-[#38BDF8]'
-                            : 'bg-[#0F1A2E] text-[#94A3B8] border-[#1E314A]'
-                        }`}
-                      >
-                        {fm === 'counterflow' ? 'Contraflujo' : 'Flujo paralelo'}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : undefined
-            }
-          />
         </div>
       </div>
 

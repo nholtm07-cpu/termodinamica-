@@ -185,24 +185,24 @@ export const CarnotRefrigSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       <ModuleHero
-        eyebrow="Simulador 2 · MEC110_7 · Segunda Ley y Refrigeración"
+        eyebrow="Simulador 02 · MEC110_7 · Segunda Ley y Refrigeración"
         title="Máquinas de Carnot, Refrigeración y Cambio de Fase"
         subtitle="Depósitos isotérmicos, enunciados de Kelvin–Planck y Clausius, carga frigorífica intermitente y meseta latente de solidificación."
-        accent="amber"
+        accent="cyan"
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={exportCurrentCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#2DD4BF] hover:border-[#2DD4BF] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 cursor-pointer whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Exportar CSV
             </button>
             <button
               type="button"
               onClick={restoreDefaults}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Restaurar valores de cátedra
@@ -211,7 +211,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
         }
       >
         <div
-          className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#091120] border border-[#1E314A]"
+          className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#0D1118] border border-white/[0.08]"
           role="tablist"
           aria-label="Casos de Carnot y refrigeración"
         >
@@ -230,8 +230,8 @@ export const CarnotRefrigSimulator: React.FC = () => {
               onClick={() => setSubmode(tab.id)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 submode === tab.id
-                  ? 'bg-[#38BDF8] text-[#070D18]'
-                  : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                  ? 'bg-[#38BDF8] text-[#0A0D12]'
+                  : 'text-[#94A3B8] hover:text-[#F4F6FA]'
               }`}
             >
               {tab.label}
@@ -250,82 +250,28 @@ export const CarnotRefrigSimulator: React.FC = () => {
       {/* ================= M2-A: Carnot 500/200 ================= */}
       {submode === 'carnot-500' && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 ft-panel p-5 flex flex-col justify-between gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
-                <span className="font-semibold text-[#F1F5F9]">Esquema de flujos entre depósitos isotérmicos</span>
-                <span>Ámbar = Calor · Turquesa = Trabajo neto</span>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            {/* 01 · Controles a la izquierda */}
+            <div className="xl:col-span-4 ft-panel p-5 space-y-4 xl:sticky xl:top-20">
+              <div className="border-b border-white/[0.08] pb-2.5">
+                <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+                  01 · Parámetros de entrada
+                </div>
+                <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+                  Depósitos y transferencia de calor
+                </h3>
               </div>
 
-              <svg
-                viewBox="0 0 460 270"
-                role="img"
-                aria-label="Esquema de máquina térmica entre foco caliente TH y foco frío TL"
-                className="w-full h-auto bg-[#070D18] rounded-xl border border-[#1E314A]"
-              >
-                <rect x="120" y="14" width="220" height="44" rx="8" fill="#1F160E" stroke="#F59E0B" strokeWidth="1.8" />
-                <text x="230" y="34" textAnchor="middle" fill="#F59E0B" fontSize="12" fontWeight="600">
-                  Foco Caliente T_H = {carnotRes.ok ? `${formatCL(carnotRes.value.TH_K, 2)} K` : '—'}
-                </text>
-                <text x="230" y="49" textAnchor="middle" fill="#94A3B8" fontSize="10" className="font-mono-num">
-                  ({carnotRes.ok ? `${formatCL(carnotRes.value.TH_K - 273.15, 1)} °C` : '—'})
-                </text>
-
-                <line x1="230" y1="58" x2="230" y2="104" stroke="#F59E0B" strokeWidth="2.8" className="ft-flow-dash" />
-                <polygon points="224,98 236,98 230,108" fill="#F59E0B" />
-                <text x="245" y="86" fill="#F59E0B" fontSize="12" className="font-mono-num">
-                  Q_H = {formatCL(QH, 0)} kJ
-                </text>
-
-                <circle cx="230" cy="138" r="32" fill="#0F1A2E" stroke="#38BDF8" strokeWidth="2.2" />
-                <text x="230" y="135" textAnchor="middle" fill="#F1F5F9" fontSize="12" fontWeight="700">
-                  M.T.
-                </text>
-                <text x="230" y="150" textAnchor="middle" fill="#2DD4BF" fontSize="11" className="font-mono-num">
-                  η = {carnotRes.ok ? `${formatCL(carnotRes.value.etaThermal * 100, 1)}%` : 'Err'}
-                </text>
-
-                <line x1="262" y1="138" x2="355" y2="138" stroke="#2DD4BF" strokeWidth="2.8" className="ft-flow-dash" />
-                <polygon points="348,132 348,144 360,138" fill="#2DD4BF" />
-                <text x="366" y="134" fill="#2DD4BF" fontSize="12" fontWeight="600" className="font-mono-num">
-                  W = {carnotRes.ok ? formatCL(carnotRes.value.WNetKJ, 1) : '—'} kJ
-                </text>
-                <text x="366" y="149" fill="#94A3B8" fontSize="10">
-                  Trabajo neto
-                </text>
-
-                <line x1="230" y1="170" x2="230" y2="208" stroke="#38BDF8" strokeWidth="2.6" className="ft-flow-dash" />
-                <polygon points="224,202 236,202 230,212" fill="#38BDF8" />
-                <text x="245" y="194" fill="#38BDF8" fontSize="12" className="font-mono-num">
-                  Q_L = {carnotRes.ok ? formatCL(carnotRes.value.QLKJ, 1) : '—'} kJ
-                </text>
-
-                <rect x="120" y="214" width="220" height="44" rx="8" fill="#0B192E" stroke="#38BDF8" strokeWidth="1.8" />
-                <text x="230" y="234" textAnchor="middle" fill="#38BDF8" fontSize="12" fontWeight="600">
-                  Sumidero T_L = {formatCL(TL_C + 273.15, 2)} K
-                </text>
-                <text x="230" y="249" textAnchor="middle" fill="#94A3B8" fontSize="10" className="font-mono-num">
-                  ({formatCL(TL_C, 1)} °C)
-                </text>
-              </svg>
-
-              {!carnotRes.ok && (
-                <div role="alert" className="bg-[#1D1219] border border-[#F87171]/60 rounded-xl p-3.5 text-xs text-[#F87171] space-y-1">
-                  <div className="font-semibold">{carnotRes.error.message}</div>
-                  <p className="text-[#CBD5E1]">{carnotRes.error.physicalExplanation}</p>
-                </div>
-              )}
-            </div>
-
-            <div className="lg:col-span-5 ft-panel p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-[#94A3B8]">Modo de máquina</span>
-                <div className="inline-flex p-1 rounded-lg bg-[#091120] border border-[#1E314A]">
+                <div className="inline-flex p-1 rounded-lg bg-[#0D1118] border border-white/[0.08]">
                   <button
                     type="button"
                     onClick={() => setCarnotEngineMode('carnot-ideal')}
-                    className={`px-2.5 py-1 text-xs rounded-md font-medium cursor-pointer ${
-                      carnotEngineMode === 'carnot-ideal' ? 'bg-[#38BDF8] text-[#070D18] font-semibold' : 'text-[#94A3B8]'
+                    className={`px-2.5 py-1 text-xs rounded-md font-medium cursor-pointer transition-colors ${
+                      carnotEngineMode === 'carnot-ideal'
+                        ? 'bg-[#38BDF8] text-[#0A0D12] font-semibold'
+                        : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                     }`}
                   >
                     Carnot Reversible
@@ -336,8 +282,10 @@ export const CarnotRefrigSimulator: React.FC = () => {
                       setCarnotEngineMode('general-engine');
                       setSolveTHRatio(false);
                     }}
-                    className={`px-2.5 py-1 text-xs rounded-md font-medium cursor-pointer ${
-                      carnotEngineMode === 'general-engine' ? 'bg-[#38BDF8] text-[#070D18] font-semibold' : 'text-[#94A3B8]'
+                    className={`px-2.5 py-1 text-xs rounded-md font-medium cursor-pointer transition-colors ${
+                      carnotEngineMode === 'general-engine'
+                        ? 'bg-[#38BDF8] text-[#0A0D12] font-semibold'
+                        : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                     }`}
                   >
                     Máquina General
@@ -346,7 +294,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
               </div>
 
               {carnotEngineMode === 'carnot-ideal' && (
-                <label className="flex items-center gap-2 text-xs text-[#F1F5F9] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[#F4F6FA] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={solveTHRatio}
@@ -409,9 +357,12 @@ export const CarnotRefrigSimulator: React.FC = () => {
                 defaultValue={17}
                 onChange={setTL_C}
               />
+            </div>
 
+            {/* 02 · KPIs + Esquema de flujos a la derecha */}
+            <div className="xl:col-span-8 space-y-4">
               {carnotRes.ok && (
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#1E314A]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <MetricTile
                     label="η térmica actual"
                     value={formatCL(carnotRes.value.etaThermal * 100, 2)}
@@ -424,8 +375,88 @@ export const CarnotRefrigSimulator: React.FC = () => {
                     unit="%"
                     tone="cyan"
                   />
+                  <MetricTile
+                    label="Trabajo neto W"
+                    value={formatCL(carnotRes.value.WNetKJ, 1)}
+                    unit="kJ"
+                    tone="neutral"
+                  />
+                  <MetricTile
+                    label="Foco caliente T_H"
+                    value={formatCL(carnotRes.value.TH_K, 2)}
+                    unit="K"
+                    tone="amber"
+                  />
                 </div>
               )}
+
+              <div className="ft-panel p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+                  <span className="font-semibold text-[#F4F6FA]">
+                    Esquema de flujos entre depósitos isotérmicos
+                  </span>
+                  <span>Ámbar = Calor Q_H · Esmeralda = Trabajo neto · Cian = Q_L</span>
+                </div>
+
+                <svg
+                  viewBox="0 0 460 270"
+                  role="img"
+                  aria-label="Esquema de máquina térmica entre foco caliente TH y foco frío TL"
+                  className="w-full h-auto bg-[#0A0D12] rounded-xl border border-white/[0.08]"
+                >
+                  <rect x="120" y="14" width="220" height="44" rx="8" fill="#171E2B" stroke="#FBBF24" strokeWidth="1.8" />
+                  <text x="230" y="34" textAnchor="middle" fill="#FBBF24" fontSize="12" fontWeight="600">
+                    Foco Caliente T_H = {carnotRes.ok ? `${formatCL(carnotRes.value.TH_K, 2)} K` : '—'}
+                  </text>
+                  <text x="230" y="49" textAnchor="middle" fill="#94A3B8" fontSize="10" className="font-mono-num">
+                    ({carnotRes.ok ? `${formatCL(carnotRes.value.TH_K - 273.15, 1)} °C` : '—'})
+                  </text>
+
+                  <line x1="230" y1="58" x2="230" y2="104" stroke="#FBBF24" strokeWidth="2.6" className="ft-flow-dash" />
+                  <polygon points="224,98 236,98 230,108" fill="#FBBF24" />
+                  <text x="245" y="86" fill="#FBBF24" fontSize="12" className="font-mono-num">
+                    Q_H = {formatCL(QH, 0)} kJ
+                  </text>
+
+                  <circle cx="230" cy="138" r="32" fill="#11161F" stroke="#38BDF8" strokeWidth="2.2" />
+                  <text x="230" y="135" textAnchor="middle" fill="#F4F6FA" fontSize="12" fontWeight="700">
+                    M.T.
+                  </text>
+                  <text x="230" y="150" textAnchor="middle" fill="#34D399" fontSize="11" className="font-mono-num">
+                    η = {carnotRes.ok ? `${formatCL(carnotRes.value.etaThermal * 100, 1)}%` : 'Err'}
+                  </text>
+
+                  <line x1="262" y1="138" x2="355" y2="138" stroke="#34D399" strokeWidth="2.6" className="ft-flow-dash" />
+                  <polygon points="348,132 348,144 360,138" fill="#34D399" />
+                  <text x="366" y="134" fill="#34D399" fontSize="12" fontWeight="600" className="font-mono-num">
+                    W = {carnotRes.ok ? formatCL(carnotRes.value.WNetKJ, 1) : '—'} kJ
+                  </text>
+                  <text x="366" y="149" fill="#94A3B8" fontSize="10">
+                    Trabajo neto
+                  </text>
+
+                  <line x1="230" y1="170" x2="230" y2="208" stroke="#38BDF8" strokeWidth="2.4" className="ft-flow-dash" />
+                  <polygon points="224,202 236,202 230,212" fill="#38BDF8" />
+                  <text x="245" y="194" fill="#38BDF8" fontSize="12" className="font-mono-num">
+                    Q_L = {carnotRes.ok ? formatCL(carnotRes.value.QLKJ, 1) : '—'} kJ
+                  </text>
+
+                  <rect x="120" y="214" width="220" height="44" rx="8" fill="#171E2B" stroke="#38BDF8" strokeWidth="1.8" />
+                  <text x="230" y="234" textAnchor="middle" fill="#38BDF8" fontSize="12" fontWeight="600">
+                    Sumidero T_L = {formatCL(TL_C + 273.15, 2)} K
+                  </text>
+                  <text x="230" y="249" textAnchor="middle" fill="#94A3B8" fontSize="10" className="font-mono-num">
+                    ({formatCL(TL_C, 1)} °C)
+                  </text>
+                </svg>
+
+                {!carnotRes.ok && (
+                  <div role="alert" className="bg-[#F87171]/[0.08] border border-[#F87171]/45 rounded-xl p-3.5 text-xs text-[#F87171] space-y-1">
+                    <div className="font-semibold">{carnotRes.error.message}</div>
+                    <p className="text-[#CBD5E1]">{carnotRes.error.physicalExplanation}</p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
@@ -452,7 +483,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
       {submode === 'carnot-sources' && (
         <div className="ft-panel p-5 sm:p-6 space-y-4">
           <div>
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+            <h3 className="font-display text-base font-bold text-[#F4F6FA]">
               Comparación idealizada de Carnot para tres fuentes (sumidero T_L = 20 °C = 293,15 K)
             </h3>
             <p className="text-xs text-[#94A3B8] mt-1">
@@ -462,17 +493,17 @@ export const CarnotRefrigSimulator: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {threeSources.map((src) => (
               <div key={src.name} className="ft-well p-4 space-y-3">
-                <div className="text-sm font-semibold text-[#F1F5F9]">{src.name}</div>
+                <div className="text-sm font-semibold text-[#F4F6FA]">{src.name}</div>
                 <div className="font-mono-num text-xs text-[#94A3B8]">
                   T_H = {formatCL(src.TH_C, 0)} °C ({formatCL(src.TH_K, 2)} K)
                 </div>
-                <div className="h-2.5 rounded-full bg-[#14223B] overflow-hidden">
+                <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#2DD4BF]"
+                    className="h-full rounded-full bg-[#38BDF8]"
                     style={{ width: `${src.etaPct}%` }}
                   />
                 </div>
-                <div className="font-mono-num text-2xl font-bold text-[#2DD4BF]">
+                <div className="font-mono-num text-2xl font-bold text-[#34D399]">
                   {formatCL(src.etaPct, 1)} %
                 </div>
                 <div className="text-xs text-[#94A3B8]">
@@ -490,11 +521,16 @@ export const CarnotRefrigSimulator: React.FC = () => {
       {/* ================= M2-B: Frigorífico ================= */}
       {submode === 'fridge' && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-6 ft-panel p-5 space-y-4">
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
-                Parámetros del refrigerador intermitente (MEC110_7)
-              </h3>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div className="xl:col-span-5 ft-panel p-5 space-y-4">
+              <div className="border-b border-white/[0.08] pb-2.5">
+                <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+                  01 · Parámetros de entrada
+                </div>
+                <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+                  Refrigerador intermitente (MEC110_7)
+                </h3>
+              </div>
               <InstrumentSlider
                 id="fr-ql"
                 label="Extracción promedio Q̇_L,prom"
@@ -531,7 +567,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
             </div>
 
             {fridgeRes.ok && (
-              <div className="lg:col-span-6 ft-panel p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 content-center">
+              <div className="xl:col-span-7 ft-panel p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 content-center">
                 <MetricTile
                   label="Q̇_L promedio"
                   value={formatCL(fridgeRes.value.qLAvgKW, 4)}
@@ -567,11 +603,16 @@ export const CarnotRefrigSimulator: React.FC = () => {
       {/* ================= M2-C: Sandías ================= */}
       {submode === 'watermelons' && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 ft-panel p-5 space-y-3.5">
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
-                Enfriamiento de 5 sandías (MEC110_7 diapo 16)
-              </h3>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div className="xl:col-span-4 ft-panel p-5 space-y-3.5 xl:sticky xl:top-20">
+              <div className="border-b border-white/[0.08] pb-2.5">
+                <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+                  01 · Parámetros de entrada
+                </div>
+                <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+                  Enfriamiento de 5 sandías (MEC110_7 diapo 16)
+                </h3>
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="ft-well p-3 space-y-1">
                   <label htmlFor="wm-cnt" className="block text-xs text-[#94A3B8]">Cantidad frutas</label>
@@ -582,7 +623,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
                     max={30}
                     value={fruitCount}
                     onChange={(e) => setFruitCount(Number(e.target.value))}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0F1A2E] border border-[#1E314A] font-mono-num text-sm text-[#F1F5F9]"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#11161F] border border-white/[0.1] font-mono-num text-sm text-[#F4F6FA]"
                   />
                 </div>
                 <div className="ft-well p-3 space-y-1">
@@ -594,7 +635,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
                     max={30}
                     value={fruitMass}
                     onChange={(e) => setFruitMass(Number(e.target.value))}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#0F1A2E] border border-[#1E314A] font-mono-num text-sm text-[#F1F5F9]"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#11161F] border border-white/[0.1] font-mono-num text-sm text-[#F4F6FA]"
                   />
                 </div>
               </div>
@@ -605,7 +646,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
               <InstrumentSlider id="wm-leak" label="Pérdidas térmicas gabinete" value={wmLeakW} unit="W" min={0} max={800} step={25} defaultValue={0} onChange={setWmLeakW} />
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
+            <div className="xl:col-span-8 space-y-4">
               {wmRes.ok ? (
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -639,20 +680,20 @@ export const CarnotRefrigSimulator: React.FC = () => {
                     verticalMarkerX={{
                       x: wmRes.value.elapsedMinutes,
                       label: `t*=${formatCL(wmRes.value.elapsedMinutes, 1)} min`,
-                      color: '#2DD4BF',
+                      color: '#34D399',
                     }}
                     series={[
                       {
                         id: 'wm-ideal',
                         name: 'Ideal (carga constante)',
-                        color: '#2DD4BF',
+                        color: '#38BDF8',
                         showNodes: false,
                         points: wmRes.value.curve.map((c) => ({ x: c.tMin, y: c.TIdealC })),
                       },
                       {
                         id: 'wm-real',
                         name: 'Con resistencia interna (ref. exponencial)',
-                        color: '#F59E0B',
+                        color: '#FBBF24',
                         dashed: true,
                         showNodes: false,
                         points: wmRes.value.curve.map((c) => ({ x: c.tMin, y: c.TRealisticC })),
@@ -661,7 +702,7 @@ export const CarnotRefrigSimulator: React.FC = () => {
                   />
                 </>
               ) : (
-                <div role="alert" className="bg-[#1D1219] border border-[#F87171]/60 rounded-xl p-4 text-xs text-[#F87171] space-y-1">
+                <div role="alert" className="bg-[#F87171]/[0.08] border border-[#F87171]/45 rounded-xl p-4 text-xs text-[#F87171] space-y-1">
                   <div className="font-semibold">{wmRes.error.message}</div>
                   <p className="text-[#CBD5E1]">{wmRes.error.physicalExplanation}</p>
                 </div>
@@ -681,60 +722,64 @@ export const CarnotRefrigSimulator: React.FC = () => {
       {/* ================= M2-D: Máquina de hielo ================= */}
       {submode === 'ice-maker' && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 ft-panel p-5 space-y-4">
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
-                Máquina productora de hielo (MEC110_7 diapos 17–18)
-              </h3>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div className="xl:col-span-4 ft-panel p-5 space-y-4 xl:sticky xl:top-20">
+              <div className="border-b border-white/[0.08] pb-2.5">
+                <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+                  01 · Parámetros de entrada
+                </div>
+                <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+                  Máquina productora de hielo (MEC110_7)
+                </h3>
+              </div>
               <InstrumentSlider id="ice-m" label="Producción de hielo ṁ" value={iceKgH} unit="kg/h" min={2} max={40} step={1} defaultValue={12} onChange={setIceKgH} />
               <InstrumentSlider id="ice-tin" label="Temperatura agua entrada" value={iceTinC} unit="°C" min={2} max={35} step={1} defaultValue={15} onChange={setIceTinC} />
               <InstrumentSlider id="ice-tout" label="Temperatura hielo salida" value={iceToutC} unit="°C" min={-20} max={-1} step={1} defaultValue={-5} onChange={setIceToutC} />
               <InstrumentSlider id="ice-cop" label="COP_R" value={iceCop} unit="adim." min={1.2} max={4.5} step={0.1} defaultValue={2.4} onChange={setIceCop} />
-
-              {iceRes.ok && (
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#1E314A]">
-                  <MetricTile
-                    label="Calor específico total"
-                    value={formatCL(iceRes.value.qTotalKJkg, 2)}
-                    unit="kJ/kg"
-                    tone="cyan"
-                  />
-                  <MetricTile
-                    label="Potencia eléctrica Ẇ_in"
-                    value={formatCL(iceRes.value.wDotInW, 1)}
-                    unit="W"
-                    tone="teal"
-                  />
-                </div>
-              )}
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="xl:col-span-8 space-y-4">
               {iceRes.ok ? (
-                <SciChart
-                  title="Temperatura vs calor extraído acumulado (meseta de solidificación a 0 °C)"
-                  subtitle="A→B sensible agua · B→C calor latente de fusión (333,7 kJ/kg) · C→D sensible hielo"
-                  xLabel="Calor extraído acumulado q [kJ/kg]"
-                  yLabel="Temperatura [°C]"
-                  xDecimals={1}
-                  yDecimals={1}
-                  series={[
-                    {
-                      id: 'ice-curve',
-                      name: 'Curva de enfriamiento y cambio de fase',
-                      color: '#38BDF8',
-                      points: iceRes.value.curve.map((c, idx) => ({
-                        id: ['A', 'B', 'C', 'D'][idx],
-                        x: c.qAccumKJkg,
-                        y: c.TC,
-                        label: c.label,
-                        extra: c.regime,
-                      })),
-                    },
-                  ]}
-                />
+                <>
+                  <div className="grid grid-cols-2 gap-3">
+                    <MetricTile
+                      label="Calor específico total"
+                      value={formatCL(iceRes.value.qTotalKJkg, 2)}
+                      unit="kJ/kg"
+                      tone="cyan"
+                    />
+                    <MetricTile
+                      label="Potencia eléctrica Ẇ_in"
+                      value={formatCL(iceRes.value.wDotInW, 1)}
+                      unit="W"
+                      tone="teal"
+                    />
+                  </div>
+                  <SciChart
+                    title="Temperatura vs calor extraído acumulado (meseta de solidificación a 0 °C)"
+                    subtitle="A→B sensible agua · B→C calor latente de fusión (333,7 kJ/kg) · C→D sensible hielo"
+                    xLabel="Calor extraído acumulado q [kJ/kg]"
+                    yLabel="Temperatura [°C]"
+                    xDecimals={1}
+                    yDecimals={1}
+                    series={[
+                      {
+                        id: 'ice-curve',
+                        name: 'Curva de enfriamiento y cambio de fase',
+                        color: '#38BDF8',
+                        points: iceRes.value.curve.map((c, idx) => ({
+                          id: ['A', 'B', 'C', 'D'][idx],
+                          x: c.qAccumKJkg,
+                          y: c.TC,
+                          label: c.label,
+                          extra: c.regime,
+                        })),
+                      },
+                    ]}
+                  />
+                </>
               ) : (
-                <div role="alert" className="bg-[#1D1219] border border-[#F87171]/60 rounded-xl p-4 text-xs text-[#F87171]">
+                <div role="alert" className="bg-[#F87171]/[0.08] border border-[#F87171]/45 rounded-xl p-4 text-xs text-[#F87171]">
                   {iceRes.error.message}
                 </div>
               )}

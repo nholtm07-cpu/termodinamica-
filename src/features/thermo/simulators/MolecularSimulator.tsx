@@ -149,13 +149,13 @@ export const MolecularSimulator: React.FC = () => {
         setLiveLeftCount(leftCount);
       }
 
-      ctx.fillStyle = '#070D18';
+      ctx.fillStyle = '#0A0D12';
       ctx.fillRect(0, 0, width, height);
 
       ctx.fillStyle = 'rgba(56, 189, 248, 0.04)';
       ctx.fillRect(0, 0, midX, height);
 
-      ctx.strokeStyle = '#1E314A';
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.12)';
       ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, width - 2, height - 2);
 
@@ -166,11 +166,11 @@ export const MolecularSimulator: React.FC = () => {
 
       ctx.beginPath();
       if (!dividerRef.current) {
-        ctx.strokeStyle = '#F59E0B';
+        ctx.strokeStyle = '#FBBF24';
         ctx.lineWidth = 3;
         ctx.setLineDash([]);
       } else {
-        ctx.strokeStyle = '#1E314A';
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.16)';
         ctx.lineWidth = 1.5;
         ctx.setLineDash([5, 5]);
       }
@@ -185,11 +185,11 @@ export const MolecularSimulator: React.FC = () => {
         const inLeft = p.x < midX;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = inLeft ? '#38BDF8' : '#2DD4BF';
+        ctx.fillStyle = inLeft ? '#38BDF8' : '#34D399';
         ctx.fill();
 
         if (N <= 4) {
-          ctx.fillStyle = '#070D18';
+          ctx.fillStyle = '#0A0D12';
           ctx.font = 'bold 9px "JetBrains Mono", monospace';
           ctx.fillText(p.label, p.x - 6, p.y + 3);
         }
@@ -261,20 +261,20 @@ export const MolecularSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       <ModuleHero
-        eyebrow="Simulador 1 · MEC110_6 · Termodinámica Estadística"
+        eyebrow="Simulador 01 · MEC110_6 · Termodinámica Estadística"
         title="Laboratorio Estadístico de Boltzmann y Multiplicidad"
         subtitle="Combinatoria sin desbordamiento (logGamma), difusión molecular irreversible en caja de dos mitades y equilibrio térmico E + E' = 13."
         accent="cyan"
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex p-1 rounded-xl bg-[#091120] border border-[#1E314A]">
+            <div className="inline-flex p-1 rounded-xl bg-[#0D1118] border border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setSubmode('box')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   submode === 'box'
-                    ? 'bg-[#38BDF8] text-[#070D18]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-[#38BDF8] text-[#0A0D12]'
+                    : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                 }`}
               >
                 Caja Molecular (M1-A/B)
@@ -284,8 +284,8 @@ export const MolecularSimulator: React.FC = () => {
                 onClick={() => setSubmode('thermal-equilibrium')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   submode === 'thermal-equilibrium'
-                    ? 'bg-[#38BDF8] text-[#070D18]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-[#38BDF8] text-[#0A0D12]'
+                    : 'text-[#94A3B8] hover:text-[#F4F6FA]'
                 }`}
               >
                 Equilibrio E + E&apos; = 13 (M1-C)
@@ -295,7 +295,7 @@ export const MolecularSimulator: React.FC = () => {
             <button
               type="button"
               onClick={handleRestoreDefaults}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 transition-colors cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               Restaurar valores de cátedra
@@ -313,125 +313,88 @@ export const MolecularSimulator: React.FC = () => {
 
       {submode === 'box' && boltzRes.ok && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Escena Canvas 2D */}
-            <div className="lg:col-span-7 ft-panel p-5 flex flex-col justify-between gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#94A3B8]">
-                  Conteo actual en lienzo:{' '}
-                  <strong className="font-mono-num text-[#38BDF8]">{liveLeftCount} L</strong> /{' '}
-                  <strong className="font-mono-num text-[#2DD4BF]">{N - liveLeftCount} R</strong>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            {/* 01 · Controles a la izquierda */}
+            <div className="xl:col-span-4 ft-panel p-5 space-y-4 xl:sticky xl:top-20">
+              <div className="border-b border-white/[0.08] pb-2.5">
+                <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#38BDF8]">
+                  01 · Parámetros de entrada
+                </div>
+                <h3 className="font-display text-sm font-bold text-[#F4F6FA] mt-0.5">
+                  Configuración del ensamble
+                </h3>
+              </div>
+
+              <div>
+                <span className="block text-xs font-semibold text-[#94A3B8] mb-2">
+                  Número de moléculas N (casos de cátedra)
                 </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setDividerRemoved((d) => !d)}
-                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
-                      dividerRemoved
-                        ? 'bg-[#1A1611] text-[#F59E0B] border-[#F59E0B]/60'
-                        : 'bg-[#2DD4BF] text-[#070D18] border-[#2DD4BF]'
-                    }`}
-                  >
-                    {dividerRemoved ? 'Reponer tabique' : 'Retirar tabique'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRunning((r) => !r)}
-                    aria-label={running ? 'Pausar animación molecular' : 'Reanudar animación molecular'}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#1E314A] bg-[#091120] text-[#F1F5F9] hover:border-[#38BDF8] cursor-pointer"
-                  >
-                    {running ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    {running ? 'Pausar' : 'Reanudar'}
-                  </button>
+                <div className="grid grid-cols-4 gap-2">
+                  {[2, 4, 40, 200].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setN(val)}
+                      className={`py-2 text-xs font-mono-num font-semibold rounded-lg border transition-colors cursor-pointer ${
+                        N === val
+                          ? 'bg-[#38BDF8] text-[#0A0D12] border-[#38BDF8]'
+                          : 'bg-[#0D1118] text-[#F4F6FA] border-white/[0.08] hover:border-[#38BDF8]/60'
+                      }`}
+                    >
+                      N = {val}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <canvas
-                ref={canvasRef}
-                width={520}
-                height={240}
-                data-testid="boltzmann-canvas"
-                aria-label={`Caja molecular con ${N} partículas, ${liveLeftCount} en mitad izquierda y ${N - liveLeftCount} en derecha`}
-                className="w-full h-auto rounded-xl border border-[#1E314A] bg-[#070D18]"
+              <InstrumentSlider
+                id="boltz-n-slider"
+                label="Macroestado inspeccionado n (mitad izq.)"
+                value={nSelected}
+                unit={`/${N}`}
+                min={0}
+                max={N}
+                step={1}
+                defaultValue={Math.floor(N / 2)}
+                onChange={(v) => setNSelected(Math.max(0, Math.min(N, Math.round(v))))}
+                hint="Partículas en compartimento izquierdo"
               />
 
-              <PedagogicBlock kind="interpretation" title="Alcance del modelo cinético 2D">
-                Trayectorias 2D ilustrativas de difusión libre. La curva teórica y el muestreo estadístico emplean la distribución binomial idealizada independiente (sin potencial molecular Lennard-Jones).
-              </PedagogicBlock>
+              <InstrumentSlider
+                id="boltz-temp-slider"
+                label="Escala de agitación térmica visual"
+                value={tempFactor}
+                unit="×"
+                min={0.4}
+                max={2.4}
+                step={0.2}
+                defaultValue={1.0}
+                onChange={setTempFactor}
+                hint="Multiplicador visual de rapidez"
+              />
+
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.08]">
+                <button
+                  type="button"
+                  onClick={runMonteCarloSampling}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#0A0D12] transition-colors cursor-pointer"
+                >
+                  <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
+                  Simular 400 ensayos (semilla {seed})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSeed((s) => s + 1)}
+                  className="px-3 py-2 text-xs rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#94A3B8] hover:text-[#F4F6FA] cursor-pointer"
+                >
+                  Nueva semilla
+                </button>
+              </div>
             </div>
 
-            {/* Panel de controles y métricas */}
-            <div className="lg:col-span-5 ft-panel p-5 flex flex-col justify-between gap-4">
-              <div className="space-y-4">
-                <div>
-                  <span className="block text-xs font-semibold text-[#94A3B8] mb-2">
-                    Número de moléculas N (casos de cátedra)
-                  </span>
-                  <div className="grid grid-cols-4 gap-2">
-                    {[2, 4, 40, 200].map((val) => (
-                      <button
-                        key={val}
-                        type="button"
-                        onClick={() => setN(val)}
-                        className={`py-2 text-xs font-mono-num font-semibold rounded-lg border transition-colors cursor-pointer ${
-                          N === val
-                            ? 'bg-[#38BDF8] text-[#070D18] border-[#38BDF8]'
-                            : 'bg-[#091120] text-[#F1F5F9] border-[#1E314A] hover:border-[#38BDF8]'
-                        }`}
-                      >
-                        N = {val}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <InstrumentSlider
-                  id="boltz-n-slider"
-                  label="Macroestado inspeccionado n (mitad izq.)"
-                  value={nSelected}
-                  unit={`/${N}`}
-                  min={0}
-                  max={N}
-                  step={1}
-                  defaultValue={Math.floor(N / 2)}
-                  onChange={(v) => setNSelected(Math.max(0, Math.min(N, Math.round(v))))}
-                  hint="Partículas en compartimento izquierdo"
-                />
-
-                <InstrumentSlider
-                  id="boltz-temp-slider"
-                  label="Escala de agitación térmica visual"
-                  value={tempFactor}
-                  unit="×"
-                  min={0.4}
-                  max={2.4}
-                  step={0.2}
-                  defaultValue={1.0}
-                  onChange={setTempFactor}
-                  hint="Multiplicador visual de rapidez"
-                />
-
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={runMonteCarloSampling}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#2DD4BF]/50 bg-[#091120] text-[#2DD4BF] hover:bg-[#2DD4BF] hover:text-[#070D18] transition-colors cursor-pointer"
-                  >
-                    <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
-                    Simular distribución estadística (400 ensayos, semilla {seed})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSeed((s) => s + 1)}
-                    className="px-3 py-2 text-xs rounded-lg border border-[#1E314A] bg-[#091120] text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer"
-                  >
-                    Nueva semilla
-                  </button>
-                </div>
-              </div>
-
-              {/* KPIs tabulares */}
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#1E314A]">
+            {/* 02 · KPIs + Escena Canvas 2D a la derecha */}
+            <div className="xl:col-span-8 space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <MetricTile
                   label={`P(n = ${nSelected})`}
                   value={formatCL(boltzRes.value.selectedRow.probability * 100, 3)}
@@ -456,6 +419,56 @@ export const MolecularSimulator: React.FC = () => {
                   tone="amber"
                 />
               </div>
+
+              <div className="ft-panel p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-mono-num uppercase tracking-[0.14em] text-[#94A3B8]">
+                      02 · Visualización en vivo
+                    </div>
+                    <span className="text-xs font-medium text-[#94A3B8]">
+                      Conteo actual en lienzo:{' '}
+                      <strong className="font-mono-num text-[#38BDF8]">{liveLeftCount} L</strong> /{' '}
+                      <strong className="font-mono-num text-[#34D399]">{N - liveLeftCount} R</strong>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDividerRemoved((d) => !d)}
+                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                        dividerRemoved
+                          ? 'bg-[#FBBF24]/15 text-[#FBBF24] border-[#FBBF24]/45'
+                          : 'bg-[#38BDF8] text-[#0A0D12] border-[#38BDF8]'
+                      }`}
+                    >
+                      {dividerRemoved ? 'Reponer tabique' : 'Retirar tabique'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRunning((r) => !r)}
+                      aria-label={running ? 'Pausar animación molecular' : 'Reanudar animación molecular'}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#0D1118] text-[#F4F6FA] hover:border-[#38BDF8]/60 cursor-pointer"
+                    >
+                      {running ? <Pause className="w-3.5 h-3.5" aria-hidden="true" /> : <Play className="w-3.5 h-3.5" aria-hidden="true" />}
+                      {running ? 'Pausar' : 'Reanudar'}
+                    </button>
+                  </div>
+                </div>
+
+                <canvas
+                  ref={canvasRef}
+                  width={520}
+                  height={240}
+                  data-testid="boltzmann-canvas"
+                  aria-label={`Caja molecular con ${N} partículas, ${liveLeftCount} en mitad izquierda y ${N - liveLeftCount} en derecha`}
+                  className="w-full h-auto rounded-xl border border-white/[0.08] bg-[#0A0D12]"
+                />
+
+                <PedagogicBlock kind="interpretation" title="Alcance del modelo cinético 2D">
+                  Trayectorias 2D ilustrativas de difusión libre. La curva teórica y el muestreo estadístico emplean la distribución binomial idealizada independiente (sin potencial molecular Lennard-Jones).
+                </PedagogicBlock>
+              </div>
             </div>
           </div>
 
@@ -465,9 +478,9 @@ export const MolecularSimulator: React.FC = () => {
               <button
                 type="button"
                 onClick={exportCsv}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#1E314A] bg-[#0F1A2E] text-[#F1F5F9] hover:border-[#2DD4BF] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-white/[0.1] bg-[#11161F] text-[#F4F6FA] hover:border-[#38BDF8]/60 cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-[#2DD4BF]" aria-hidden="true" />
+                <Download className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
                 Descargar tabla C(N,n) (CSV)
               </button>
             </div>
@@ -478,7 +491,7 @@ export const MolecularSimulator: React.FC = () => {
               yLabel="Probabilidad P(n) [%]"
               xDecimals={0}
               yDecimals={2}
-              verticalMarkerX={{ x: nSelected, label: `n=${nSelected}`, color: '#F59E0B' }}
+              verticalMarkerX={{ x: nSelected, label: `n=${nSelected}`, color: '#FBBF24' }}
               series={[
                 {
                   id: 'binom-theo',
@@ -497,7 +510,7 @@ export const MolecularSimulator: React.FC = () => {
                       {
                         id: 'binom-sample',
                         name: 'Muestreo 400 ensayos',
-                        color: '#2DD4BF',
+                        color: '#34D399',
                         dashed: true,
                         showNodes: N <= 40,
                         points: sampledCounts.map((p, idx) => ({
@@ -522,14 +535,12 @@ export const MolecularSimulator: React.FC = () => {
           <div className="ft-panel p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-1">
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+                <h3 className="font-display text-base font-bold text-[#F4F6FA]">
                   Equilibrio térmico de dos sistemas en contacto (E + E&apos; = {totalEnergy})
                 </h3>
-                <p className="text-xs text-[#F59E0B]">
-                  {eqRes.provenanceNote}
-                </p>
+                <p className="text-xs text-[#FBBF24]">{eqRes.provenanceNote}</p>
               </div>
-              <div className="font-mono-num text-sm font-semibold text-[#2DD4BF] bg-[#091120] border border-[#1E314A] rounded-lg px-3.5 py-2">
+              <div className="font-mono-num text-sm font-semibold text-[#34D399] bg-[#0D1118] border border-white/[0.08] rounded-lg px-3.5 py-2">
                 Máximo en E* = {eqRes.maxRow.EA}, E&apos;* = {eqRes.maxRow.EB} (P ={' '}
                 {formatCL(eqRes.maxRow.probability * 100, 2)} %)
               </div>
@@ -571,10 +582,10 @@ export const MolecularSimulator: React.FC = () => {
               />
             </div>
 
-            <div className="overflow-x-auto border border-[#1E314A] rounded-xl bg-[#091120]">
+            <div className="overflow-x-auto border border-white/[0.08] rounded-xl bg-[#0D1118]">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#0B1322] text-[#94A3B8] border-b border-[#1E314A]">
+                  <tr className="bg-[#11161F] text-[#94A3B8] border-b border-white/[0.08]">
                     <th className="py-2.5 px-3">E (A)</th>
                     <th className="py-2.5 px-3">E&apos; (B)</th>
                     <th className="py-2.5 px-3">Ω_A(E)</th>
@@ -584,15 +595,15 @@ export const MolecularSimulator: React.FC = () => {
                     <th className="py-2.5 px-3">P(E) [%]</th>
                   </tr>
                 </thead>
-                <tbody className="font-mono-num text-[#F1F5F9]">
+                <tbody className="font-mono-num text-[#F4F6FA] divide-y divide-white/[0.06]">
                   {eqRes.rows.map((r) => {
                     const isMax = r.EA === eqRes.maxRow.EA;
                     return (
                       <tr
                         key={r.EA}
-                        className={`border-t border-[#1E314A]/60 ${
-                          isMax ? 'bg-[#0A1A26] text-[#2DD4BF] font-semibold' : 'hover:bg-[#14223B]/40'
-                        }`}
+                        className={
+                          isMax ? 'bg-[#34D399]/10 text-[#34D399] font-semibold' : 'hover:bg-white/[0.03]'
+                        }
                       >
                         <td className="py-2 px-3">{r.EA}</td>
                         <td className="py-2 px-3">{r.EB}</td>
@@ -616,7 +627,7 @@ export const MolecularSimulator: React.FC = () => {
             yLabel="Probabilidad conjunta P(E) [%]"
             xDecimals={0}
             yDecimals={2}
-            verticalMarkerX={{ x: eqRes.maxRow.EA, label: `Máximo E*=${eqRes.maxRow.EA}`, color: '#2DD4BF' }}
+            verticalMarkerX={{ x: eqRes.maxRow.EA, label: `Máximo E*=${eqRes.maxRow.EA}`, color: '#34D399' }}
             series={[
               {
                 id: 'eq-prob',

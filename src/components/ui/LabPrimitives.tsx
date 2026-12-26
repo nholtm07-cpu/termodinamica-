@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
+  CheckCircle2,
   Compass,
   Info,
   Lightbulb,
@@ -11,8 +12,8 @@ import {
 } from 'lucide-react';
 
 /**
- * Cabecera arquitectónica unificada para cada módulo o laboratorio.
- * Mantiene jerarquía clara: contexto de disciplina, título editorial, descripción concisa y acciones.
+ * Cabecera editorial unificada para cada módulo o laboratorio.
+ * Mantiene jerarquía limpia sin sobrecarga visual: contexto discreto, título balanceado y controles.
  */
 interface ModuleHeroProps {
   eyebrow: string;
@@ -23,51 +24,27 @@ interface ModuleHeroProps {
   children?: React.ReactNode;
 }
 
-const EYEBROW_COLOR: Record<NonNullable<ModuleHeroProps['accent']>, string> = {
-  cyan: 'text-[#38BDF8]',
-  teal: 'text-[#2DD4BF]',
-  amber: 'text-[#F59E0B]',
-};
-
 export const ModuleHero: React.FC<ModuleHeroProps> = ({
   eyebrow,
-  title,
-  subtitle,
-  accent = 'cyan',
   rightSlot,
   children,
 }) => {
+  if (!rightSlot && !children) return null;
   return (
-    <header className="relative overflow-hidden rounded-2xl border border-[#1E314A] bg-gradient-to-br from-[#0F1A2E] via-[#0C1627] to-[#09111F] p-5 sm:p-6 shadow-[0_12px_32px_-16px_rgba(2,6,16,0.85)]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 ft-blueprint-bg opacity-60"
-      />
-      <div className="relative z-10 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5 max-w-3xl">
-            <div className={`text-xs font-medium tracking-wide ${EYEBROW_COLOR[accent]}`}>
-              {eyebrow}
-            </div>
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#F1F5F9] leading-tight">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                {subtitle}
-              </p>
-            )}
-          </div>
-          {rightSlot && <div className="shrink-0">{rightSlot}</div>}
+    <section className="ft-panel p-4 space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="text-xs font-mono-num font-semibold text-[#38BDF8]">
+          {eyebrow}
         </div>
-        {children && <div className="pt-1">{children}</div>}
+        {rightSlot && <div className="shrink-0">{rightSlot}</div>}
       </div>
-    </header>
+      {children && <div>{children}</div>}
+    </section>
   );
 };
 
 /**
- * Tarjeta numérica de instrumento científico con cifras tabulares y comparador opcional de cátedra.
+ * Tarjeta numérica de instrumento científico con cifras tabulares y comparador opcional.
  */
 interface MetricTileProps {
   label: string;
@@ -80,10 +57,10 @@ interface MetricTileProps {
 }
 
 const VALUE_TONE: Record<NonNullable<MetricTileProps['tone']>, string> = {
-  neutral: 'text-[#F1F5F9]',
+  neutral: 'text-[#F4F6FA]',
   cyan: 'text-[#38BDF8]',
-  teal: 'text-[#2DD4BF]',
-  amber: 'text-[#F59E0B]',
+  teal: 'text-[#34D399]',
+  amber: 'text-[#FBBF24]',
   crimson: 'text-[#F87171]',
 };
 
@@ -97,21 +74,21 @@ export const MetricTile: React.FC<MetricTileProps> = ({
   caption,
 }) => {
   return (
-    <div className="rounded-xl border border-[#1E314A] bg-[#0B1322] px-4 py-3.5 transition-colors hover:border-[#2C4668]">
-      <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[#94A3B8]">
-        <span className="truncate">{label}</span>
+    <div className="rounded-xl border border-white/[0.08] bg-[#11161F] px-4 py-3.5 transition-colors hover:border-white/[0.15] min-w-0">
+      <div className="flex items-start justify-between gap-2 text-xs text-[#94A3B8] leading-snug">
+        <span className="min-w-0">{label}</span>
         {deltaText && (
-          <span className="font-mono-num text-[10px] font-semibold text-[#F59E0B] shrink-0">
+          <span className="font-mono-num text-[11px] font-semibold text-[#FBBF24] shrink-0">
             {deltaText}
           </span>
         )}
       </div>
-      <div className={`font-mono-num text-lg sm:text-xl font-bold mt-1 ${VALUE_TONE[tone]}`}>
+      <div className={`font-mono-num text-lg sm:text-xl font-bold mt-1.5 tracking-tight leading-snug break-words ${VALUE_TONE[tone]}`}>
         {value}
-        {unit && <span className="text-xs font-medium text-[#94A3B8] ml-1.5">{unit}</span>}
+        {unit && <span className="text-xs font-medium text-[#94A3B8] ml-1.5 whitespace-nowrap">{unit}</span>}
       </div>
       {(baseline || caption) && (
-        <div className="text-[11px] text-[#94A3B8] mt-1 font-mono-num truncate">
+        <div className="text-[11px] text-[#94A3B8] mt-1 font-mono-num leading-snug">
           {baseline ? `Ref. base: ${baseline}` : caption}
         </div>
       )}
@@ -120,7 +97,7 @@ export const MetricTile: React.FC<MetricTileProps> = ({
 };
 
 /**
- * Control de laboratorio con deslizador calibrado, entrada numérica directa y comparación vs. valor de cátedra.
+ * Control de laboratorio con deslizador calibrado, entrada numérica directa y comparación vs. valor nominal.
  */
 interface InstrumentSliderProps {
   id: string;
@@ -159,12 +136,12 @@ export const InstrumentSlider: React.FC<InstrumentSliderProps> = ({
     <div
       className={`rounded-xl border p-3.5 space-y-2.5 transition-colors duration-200 ${
         isModified
-          ? 'bg-[#132038] border-[#F59E0B]/55'
-          : 'bg-[#091120] border-[#1E314A] hover:border-[#2C4668]'
+          ? 'bg-[#141B27] border-[#38BDF8]/45'
+          : 'bg-[#0D1118] border-white/[0.08] hover:border-white/[0.15]'
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-semibold text-[#F1F5F9] leading-snug">
+        <label htmlFor={id} className="text-xs font-semibold text-[#F4F6FA] leading-snug">
           {label}
         </label>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -177,7 +154,7 @@ export const InstrumentSlider: React.FC<InstrumentSliderProps> = ({
               const parsed = parseFloat(e.target.value);
               if (Number.isFinite(parsed)) onChange(parsed);
             }}
-            className="w-24 px-2.5 py-1 text-right font-mono-num text-xs bg-[#0F1A2E] border border-[#1E314A] rounded-md text-[#F1F5F9] focus:border-[#38BDF8] transition-colors"
+            className="w-24 px-2.5 py-1.5 text-right font-mono-num text-xs bg-[#11161F] border border-white/[0.1] rounded-lg text-[#F4F6FA] focus:border-[#38BDF8] transition-colors"
           />
           <span className="text-[11px] font-mono-num text-[#94A3B8] min-w-[3rem]">
             {unit}
@@ -199,7 +176,7 @@ export const InstrumentSlider: React.FC<InstrumentSliderProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
         <span>{hint}</span>
         {defaultValue !== undefined && (
-          <span className={isModified ? 'text-[#F59E0B] font-medium font-mono-num' : 'font-mono-num'}>
+          <span className={isModified ? 'text-[#38BDF8] font-medium font-mono-num' : 'font-mono-num'}>
             {isModified
               ? `Base: ${formatRef ? formatRef(defaultValue) : defaultValue} ${unit}`
               : 'Valor nominal'}
@@ -211,7 +188,7 @@ export const InstrumentSlider: React.FC<InstrumentSliderProps> = ({
 };
 
 /**
- * Bloque pedagógico estructurado sin bordes gruesos a la izquierda ni cajas redundantes.
+ * Bloque pedagógico limpio con borde capilar uniforme (sin barras gruesas a la izquierda).
  */
 type PedagogicKind = 'concept' | 'mistake' | 'interpretation' | 'dimensional' | 'experiment' | 'formula';
 
@@ -230,43 +207,43 @@ const PEDAGOGIC_META: Record<
     defaultTitle: 'Concepto clave',
     icon: Lightbulb,
     accent: 'text-[#38BDF8]',
-    border: 'border-[#38BDF8]/25',
-    bg: 'bg-[#0B172B]',
+    border: 'border-white/[0.09]',
+    bg: 'bg-[#11161F]',
   },
   mistake: {
     defaultTitle: 'Error común en certamen',
     icon: AlertTriangle,
     accent: 'text-[#F87171]',
-    border: 'border-[#F87171]/30',
-    bg: 'bg-[#1D1219]',
+    border: 'border-[#F87171]/25',
+    bg: 'bg-[#181216]',
   },
   interpretation: {
     defaultTitle: 'Interpretación física',
     icon: Compass,
-    accent: 'text-[#2DD4BF]',
-    border: 'border-[#2DD4BF]/25',
-    bg: 'bg-[#0A1A26]',
+    accent: 'text-[#34D399]',
+    border: 'border-white/[0.09]',
+    bg: 'bg-[#0D1118]',
   },
   dimensional: {
     defaultTitle: 'Chequeo dimensional',
     icon: Ruler,
-    accent: 'text-[#F59E0B]',
-    border: 'border-[#F59E0B]/25',
-    bg: 'bg-[#1A1611]',
+    accent: 'text-[#FBBF24]',
+    border: 'border-[#FBBF24]/25',
+    bg: 'bg-[#16140F]',
   },
   experiment: {
     defaultTitle: 'Prueba cambiando parámetros',
     icon: SlidersHorizontal,
-    accent: 'text-[#2DD4BF]',
-    border: 'border-[#2DD4BF]/25',
-    bg: 'bg-[#091625]',
+    accent: 'text-[#38BDF8]',
+    border: 'border-[#38BDF8]/25',
+    bg: 'bg-[#0F1622]',
   },
   formula: {
     defaultTitle: 'Modelo matemático',
     icon: BookOpen,
     accent: 'text-[#38BDF8]',
-    border: 'border-[#1E314A]',
-    bg: 'bg-[#091120]',
+    border: 'border-white/[0.09]',
+    bg: 'bg-[#0D1118]',
   },
 };
 
@@ -279,12 +256,12 @@ export const PedagogicBlock: React.FC<PedagogicBlockProps> = ({
   const meta = PEDAGOGIC_META[kind];
   const Icon = meta.icon;
   return (
-    <div className={`rounded-xl border ${meta.border} ${meta.bg} p-4 space-y-2 ${className}`}>
+    <div className={`rounded-xl border ${meta.border} ${meta.bg} p-4 sm:p-5 space-y-2 ${className}`}>
       <div className={`inline-flex items-center gap-2 text-xs font-semibold ${meta.accent}`}>
         <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{title ?? meta.defaultTitle}</span>
       </div>
-      <div className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">{children}</div>
+      <div className="text-sm text-[#CBD5E1] leading-relaxed">{children}</div>
     </div>
   );
 };
@@ -309,14 +286,14 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({ label, content }) => {
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onBlur={() => setOpen(false)}
-        className="inline-flex items-center justify-center w-5 h-5 rounded-full text-[#94A3B8] hover:text-[#38BDF8] hover:bg-[#14223B] transition-colors cursor-pointer"
+        className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[#94A3B8] hover:text-[#38BDF8] hover:bg-white/[0.05] transition-colors cursor-pointer"
       >
         <Info className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
       {open && (
         <span
           role="tooltip"
-          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 w-64 rounded-lg border border-[#2C4668] bg-[#0B1322] p-2.5 text-[11px] text-[#CBD5E1] leading-relaxed shadow-xl pointer-events-none"
+          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 w-64 rounded-lg border border-white/[0.14] bg-[#11161F] p-3 text-xs text-[#CBD5E1] leading-relaxed shadow-xl pointer-events-none"
         >
           {content}
         </span>
@@ -342,25 +319,24 @@ export const BaselineComparator: React.FC<BaselineComparatorProps> = ({
   onRestore,
 }) => {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E314A] bg-[#091120] px-3.5 py-2 text-xs">
-      <div className="flex items-center gap-2 text-[#94A3B8]">
-        <span
-          className={`inline-block w-2 h-2 rounded-full ${
-            isModified ? 'bg-[#F59E0B]' : 'bg-[#2DD4BF]'
-          }`}
-          aria-hidden="true"
-        />
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#11161F] px-4 py-2.5 text-xs">
+      <div className="flex items-center gap-2 text-[#A8B3C5]">
+        {isModified ? (
+          <SlidersHorizontal className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" aria-hidden="true" />
+        ) : (
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399] shrink-0" aria-hidden="true" />
+        )}
         <span>
           {isModified
-            ? `Estado alterado: ${modifiedCount} parámetro${modifiedCount > 1 ? 's' : ''} distinto${modifiedCount > 1 ? 's' : ''} al caso de ${sourceLabel}`
-            : `Estado nominal: coincide con los datos de ${sourceLabel}`}
+            ? `Parámetros modificados: ${modifiedCount} valor${modifiedCount > 1 ? 'es' : ''} distinto${modifiedCount > 1 ? 's' : ''} a ${sourceLabel}`
+            : `Estado nominal: coincide con los datos base de ${sourceLabel}`}
         </span>
       </div>
       {isModified && (
         <button
           type="button"
           onClick={onRestore}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8] hover:text-[#F1F5F9] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8] hover:text-[#F4F6FA] transition-colors cursor-pointer whitespace-nowrap"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           Restaurar base
@@ -371,8 +347,8 @@ export const BaselineComparator: React.FC<BaselineComparatorProps> = ({
 };
 
 /**
- * Recurso visual temático interactivo para la portada:
- * integra flujo hidráulico (MEC120), campana T-s IAPWS-IF97 (MEC110) y gradiente térmico (Transferencia de Calor).
+ * Recurso visual arquitectónico de portada (Dark High-Tech):
+ * diagrama interactivo monocromo/obsidiana con énfasis cian en procesos acoplados.
  */
 interface ThermoHeroVisualProps {
   onSelectArea: (area: 'mec120' | 'sim-rankine' | 'heat-labs') => void;
@@ -382,158 +358,189 @@ export const ThermoHeroVisual: React.FC<ThermoHeroVisualProps> = ({ onSelectArea
   const [hoveredZone, setHoveredZone] = useState<'fluid' | 'ts' | 'heat' | null>(null);
 
   return (
-    <div className="rounded-xl border border-[#1E314A] bg-[#08101E] p-4 space-y-3">
-      <div className="flex items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
-        <span className="font-semibold text-[#F1F5F9]">Esquema acoplado de procesos térmicos</span>
+    <div className="rounded-2xl border border-white/[0.09] bg-[#11161F] p-5 space-y-3.5">
+      <div className="flex items-center justify-between gap-2 text-xs text-[#94A3B8]">
+        <span className="font-medium text-[#F4F6FA]">Arquitectura acoplada del laboratorio</span>
         <span className="font-mono-num">SI · Kelvin · IAPWS-IF97</span>
       </div>
 
       <svg
-        viewBox="0 0 460 225"
+        viewBox="0 0 460 232"
         role="img"
-        aria-label="Diagrama acoplado de mecánica de fluidos, campana T-s de vapor y gradiente de transferencia de calor"
-        className="w-full h-auto rounded-lg bg-[#060B15] border border-[#1E314A]/80"
+        aria-label="Diagrama interactivo de mecánica de fluidos MEC120, campana T-s de vapor MEC110 y gradiente térmico"
+        className="w-full h-auto rounded-xl bg-[#0A0D12] border border-white/[0.07]"
       >
         <defs>
           <linearGradient id="heroThermalGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#F97316" stopOpacity="0.88" />
-            <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.88" />
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+            <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#A5B4FC" stopOpacity="0.35" />
           </linearGradient>
           <linearGradient id="heroDomeFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.03" />
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.02" />
           </linearGradient>
-          <pattern id="heroGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E314A" strokeWidth="0.6" strokeOpacity="0.45" />
+          <pattern id="heroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" strokeWidth="0.5" strokeOpacity="0.06" />
           </pattern>
         </defs>
 
-        <rect width="460" height="225" fill="url(#heroGrid)" />
+        <rect width="460" height="232" fill="url(#heroGrid)" />
 
         {/* Zona 1: Flujo en conducto MEC120 */}
         <g
-          className="cursor-pointer"
+          role="button"
+          tabIndex={0}
+          aria-label="Abrir laboratorio MEC120 Fluidos"
+          className="cursor-pointer focus:outline-none"
           onClick={() => onSelectArea('mec120')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectArea('mec120');
+            }
+          }}
           onMouseEnter={() => setHoveredZone('fluid')}
           onMouseLeave={() => setHoveredZone(null)}
         >
           <rect
-            x="14"
+            x="16"
             y="18"
             width="132"
-            height="186"
-            rx="8"
-            fill="#0D192D"
-            stroke={hoveredZone === 'fluid' ? '#38BDF8' : '#1E314A'}
-            strokeWidth={hoveredZone === 'fluid' ? '1.6' : '1'}
+            height="196"
+            rx="10"
+            fill="#11161F"
+            stroke={hoveredZone === 'fluid' ? '#38BDF8' : 'rgba(226,232,240,0.12)'}
+            strokeWidth={hoveredZone === 'fluid' ? '1.5' : '1'}
           />
-          <text x="26" y="38" fill="#38BDF8" fontSize="10" fontWeight="700">
-            MEC120 · FLUIDOS
+          <text x="28" y="38" fill="#94A3B8" fontSize="9.5" fontWeight="600" className="font-mono-num">
+            02 · MEC120
           </text>
-          {/* Tubería con perfil parabólico y flujo animado */}
-          <rect x="26" y="64" width="108" height="44" rx="4" fill="#070E1A" stroke="#2C4668" />
-          <line x1="34" y1="76" x2="124" y2="76" stroke="#38BDF8" strokeWidth="1.8" className="ft-flow-dash" />
-          <line x1="34" y1="86" x2="126" y2="86" stroke="#2DD4BF" strokeWidth="2.2" className="ft-flow-dash" />
-          <line x1="34" y1="96" x2="124" y2="96" stroke="#38BDF8" strokeWidth="1.8" className="ft-flow-dash" />
-          <text x="26" y="132" fill="#CBD5E1" fontSize="10" className="font-mono-num">
+          <text x="28" y="54" fill="#F4F6FA" fontSize="11" fontWeight="700">
+            Flujo Interno
+          </text>
+          <rect x="28" y="72" width="108" height="44" rx="6" fill="#0A0D12" stroke="rgba(226,232,240,0.14)" />
+          <line x1="36" y1="84" x2="126" y2="84" stroke="#38BDF8" strokeOpacity="0.7" strokeWidth="1.5" className="ft-flow-dash" />
+          <line x1="36" y1="94" x2="128" y2="94" stroke="#38BDF8" strokeWidth="2.1" className="ft-flow-dash" />
+          <line x1="36" y1="104" x2="126" y2="104" stroke="#38BDF8" strokeOpacity="0.7" strokeWidth="1.5" className="ft-flow-dash" />
+          <text x="28" y="138" fill="#CBD5E1" fontSize="10" className="font-mono-num">
             Re · f (Darcy)
           </text>
-          <text x="26" y="148" fill="#94A3B8" fontSize="9.5" className="font-mono-num">
+          <text x="28" y="155" fill="#94A3B8" fontSize="9.5" className="font-mono-num">
             p = p₀ + ρ·g·h
           </text>
-          <text x="26" y="186" fill="#38BDF8" fontSize="9.5" fontWeight="600">
+          <text x="28" y="196" fill="#38BDF8" fontSize="10" fontWeight="600">
             Abrir hidráulica →
           </text>
         </g>
 
         {/* Zona 2: Campana T-s y Ciclo Rankine MEC110 */}
         <g
-          className="cursor-pointer"
+          role="button"
+          tabIndex={0}
+          aria-label="Abrir simulador Rankine IF97 MEC110"
+          className="cursor-pointer focus:outline-none"
           onClick={() => onSelectArea('sim-rankine')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectArea('sim-rankine');
+            }
+          }}
           onMouseEnter={() => setHoveredZone('ts')}
           onMouseLeave={() => setHoveredZone(null)}
         >
           <rect
-            x="160"
+            x="162"
             y="18"
-            width="144"
-            height="186"
-            rx="8"
-            fill="#0D192D"
-            stroke={hoveredZone === 'ts' ? '#2DD4BF' : '#1E314A'}
-            strokeWidth={hoveredZone === 'ts' ? '1.6' : '1'}
+            width="140"
+            height="196"
+            rx="10"
+            fill="#141B27"
+            stroke={hoveredZone === 'ts' ? '#38BDF8' : 'rgba(56,189,248,0.38)'}
+            strokeWidth={hoveredZone === 'ts' ? '1.6' : '1.1'}
           />
-          <text x="172" y="38" fill="#2DD4BF" fontSize="10" fontWeight="700">
-            MEC110 · CICLO T–s
+          <text x="174" y="38" fill="#38BDF8" fontSize="9.5" fontWeight="600" className="font-mono-num">
+            01 · MEC110
           </text>
-          {/* Ejes T-s */}
-          <line x1="176" y1="54" x2="176" y2="152" stroke="#475569" strokeWidth="1.2" />
-          <line x1="176" y1="152" x2="290" y2="152" stroke="#475569" strokeWidth="1.2" />
-          <text x="168" y="60" fill="#94A3B8" fontSize="8.5" className="font-mono-num">T</text>
-          <text x="284" y="162" fill="#94A3B8" fontSize="8.5" className="font-mono-num">s</text>
-          {/* Campana de saturación */}
+          <text x="174" y="54" fill="#F4F6FA" fontSize="11" fontWeight="700">
+            Ciclo Rankine T–s
+          </text>
+          <line x1="178" y1="68" x2="178" y2="158" stroke="#475569" strokeWidth="1.1" />
+          <line x1="178" y1="158" x2="288" y2="158" stroke="#475569" strokeWidth="1.1" />
+          <text x="170" y="74" fill="#94A3B8" fontSize="8.5" className="font-mono-num">T</text>
+          <text x="282" y="168" fill="#94A3B8" fontSize="8.5" className="font-mono-num">s</text>
           <path
-            d="M 184 148 Q 222 62 246 78 Q 264 92 284 148 Z"
+            d="M 186 154 Q 222 74 246 88 Q 262 100 282 154 Z"
             fill="url(#heroDomeFill)"
-            stroke="#2DD4BF"
-            strokeWidth="1.3"
-            strokeOpacity="0.65"
+            stroke="#38BDF8"
+            strokeWidth="1.2"
+            strokeOpacity="0.6"
           />
-          {/* Trazado de ciclo Rankine 1-2-3-4 */}
           <polyline
-            points="192,140 194,104 228,104 260,68 260,140 192,140"
+            points="194,146 196,112 228,112 260,78 260,146 194,146"
             fill="none"
-            stroke="#F59E0B"
-            strokeWidth="2"
+            stroke="#F4F6FA"
+            strokeWidth="1.8"
           />
-          <circle cx="192" cy="140" r="2.8" fill="#38BDF8" />
-          <circle cx="194" cy="104" r="2.8" fill="#38BDF8" />
-          <circle cx="260" cy="68" r="3" fill="#F97316" />
-          <circle cx="260" cy="140" r="2.8" fill="#2DD4BF" />
-          <text x="172" y="186" fill="#2DD4BF" fontSize="9.5" fontWeight="600">
+          <circle cx="194" cy="146" r="2.8" fill="#38BDF8" />
+          <circle cx="196" cy="112" r="2.8" fill="#38BDF8" />
+          <circle cx="260" cy="78" r="3" fill="#38BDF8" />
+          <circle cx="260" cy="146" r="2.8" fill="#38BDF8" />
+          <text x="174" y="196" fill="#38BDF8" fontSize="10" fontWeight="600">
             Abrir planta IF97 →
           </text>
         </g>
 
         {/* Zona 3: Gradiente térmico de Transferencia de Calor */}
         <g
-          className="cursor-pointer"
+          role="button"
+          tabIndex={0}
+          aria-label="Abrir laboratorios de Transferencia de Calor"
+          className="cursor-pointer focus:outline-none"
           onClick={() => onSelectArea('heat-labs')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectArea('heat-labs');
+            }
+          }}
           onMouseEnter={() => setHoveredZone('heat')}
           onMouseLeave={() => setHoveredZone(null)}
         >
           <rect
-            x="318"
+            x="316"
             y="18"
             width="128"
-            height="186"
-            rx="8"
-            fill="#0D192D"
-            stroke={hoveredZone === 'heat' ? '#F59E0B' : '#1E314A'}
-            strokeWidth={hoveredZone === 'heat' ? '1.6' : '1'}
+            height="196"
+            rx="10"
+            fill="#11161F"
+            stroke={hoveredZone === 'heat' ? '#38BDF8' : 'rgba(226,232,240,0.12)'}
+            strokeWidth={hoveredZone === 'heat' ? '1.5' : '1'}
           />
-          <text x="330" y="38" fill="#F59E0B" fontSize="10" fontWeight="700">
-            CALOR · FOURIER
+          <text x="328" y="38" fill="#94A3B8" fontSize="9.5" fontWeight="600" className="font-mono-num">
+            03 · CALOR
           </text>
-          {/* Pared multicapa con perfil térmico */}
-          <rect x="332" y="62" width="100" height="52" rx="4" fill="url(#heroThermalGrad)" stroke="#2C4668" />
-          <line x1="338" y1="88" x2="424" y2="88" stroke="#F1F5F9" strokeWidth="1.8" className="ft-flow-dash" />
-          <polygon points="428,88 419,83 419,93" fill="#F1F5F9" />
-          <text x="332" y="132" fill="#F59E0B" fontSize="10" className="font-mono-num">
+          <text x="328" y="54" fill="#F4F6FA" fontSize="11" fontWeight="700">
+            Flujo Térmico
+          </text>
+          <rect x="328" y="72" width="104" height="44" rx="6" fill="url(#heroThermalGrad)" stroke="rgba(226,232,240,0.14)" />
+          <line x1="336" y1="94" x2="420" y2="94" stroke="#F4F6FA" strokeWidth="1.8" className="ft-flow-dash" />
+          <polygon points="425,94 416,89 416,99" fill="#F4F6FA" />
+          <text x="328" y="138" fill="#CBD5E1" fontSize="10" className="font-mono-num">
             T₁ → q̇ → T₂
           </text>
-          <text x="332" y="148" fill="#94A3B8" fontSize="9.5" className="font-mono-num">
+          <text x="328" y="155" fill="#94A3B8" fontSize="9.5" className="font-mono-num">
             Bi · LMTD · T⁴(K)
           </text>
-          <text x="332" y="186" fill="#F59E0B" fontSize="9.5" fontWeight="600">
+          <text x="328" y="196" fill="#38BDF8" fontSize="10" fontWeight="600">
             Abrir 5 labs →
           </text>
         </g>
       </svg>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
-        <span>Haz clic en cualquier bloque del esquema para abrir su laboratorio interactivo.</span>
+      <div className="text-xs text-[#94A3B8]">
+        Selecciona cualquiera de los tres bloques técnicos para acceder directamente a su simulador.
       </div>
     </div>
   );
